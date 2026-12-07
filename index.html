@@ -540,6 +540,17 @@
         .modal-box h3 { color: var(--accent); margin-top: 0; font-size: 20px; margin-bottom: 10px; }
         .modal-box p { color: #ccc; margin: 10px 0 25px 0; font-size: 14px; line-height: 1.5; white-space: pre-line; }
         .modal-btn-row { display: flex; gap: 10px; }
+        .arr-label { color: #aaa; font-size: 12px; text-align: left; margin: 12px 0 6px; }
+        .arr-row { display: flex; gap: 6px; }
+        .arr-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .arr-opt { flex: 1; padding: 8px 4px; font-size: 13px; color: #ddd; background: #333; border: 1px solid #555; border-radius: 6px; cursor: pointer; user-select: none; }
+        .arr-opt:hover { border-color: #888; }
+        .fr-sub { font-size: 11px; color: #999; margin-top: 3px; font-weight: normal; line-height: 1.4; }
+        .fr-row { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid #444; text-align: left; font-size: 12px; }
+        .fr-name { flex: 0 0 34%; word-break: break-all; color: #eee; }
+        .fr-sel { width: 100%; background: #222; color: #ddd; border: 1px solid #555; border-radius: 4px; padding: 4px; font-size: 12px; }
+        .arr-opt.active { background: var(--accent); border-color: var(--accent); color: #000; font-weight: bold; }
+        .arr-hint { color: #bbb; font-size: 12px; line-height: 1.6; text-align: left; margin: 14px 0 18px; white-space: pre-line; }
         
         .info-grid {
             display: grid; grid-template-columns: auto 1fr; gap: 5px 10px;
@@ -614,6 +625,40 @@
         .btn-sticker-wrapper:hover .pixel-sticker {
             transform: translateY(-2px); 
         }
+
+        /* ===== 圖片庫抽屜 ===== */
+        .lib-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 3500; background: #181818; border-left: 2px solid var(--accent); display: flex; flex-direction: column; padding-top: var(--safe-top); padding-bottom: var(--safe-bottom); padding-right: var(--safe-right); box-shadow: -10px 0 30px rgba(0,0,0,0.7); color: #ddd; }
+        .lib-panel input, .lib-panel select { user-select: auto; -webkit-user-select: auto; touch-action: manipulation; color-scheme: dark; }
+        .lib-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; }
+        .lib-title { color: var(--accent); font-weight: bold; font-size: 16px; }
+        .lib-count { color: #aaa; font-size: 12px; font-weight: normal; margin-left: 6px; }
+        .lib-x { width: 34px !important; height: 34px; margin: 0 !important; padding: 0 !important; background: #333 !important; color: #fff !important; font-size: 16px; }
+        .lib-tools { padding: 0 14px 8px; border-bottom: 1px solid #333; }
+        .lib-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+        .lib-row > * { min-width: 0; }
+        .lib-btn { width: auto !important; flex: 1; margin: 0 !important; padding: 7px 6px !important; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lib-btn.small { flex: 0 0 auto; padding: 5px 9px !important; }
+        .lib-panel input[type=text], .lib-panel input[type=date], .lib-panel select { width: 100%; background: #2a2a2a; border: 1px solid #444; color: #fff; padding: 5px 6px; border-radius: 4px; font-size: 12px; }
+        .lib-label { font-size: 11px; color: #999; white-space: nowrap; margin: 0; }
+        .lib-dir { display: flex; align-items: center; gap: 6px; background: #222; border: 1px solid #333; border-radius: 6px; padding: 4px 6px; margin-bottom: 4px; font-size: 12px; }
+        .lib-dir-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .lib-status { font-size: 11px; color: #8fd; margin: 2px 0 4px; line-height: 1.5; min-height: 14px; }
+        .lib-hint { font-size: 11px; color: #888; line-height: 1.5; }
+        .lib-grid { flex: 1; overflow-y: auto; padding: 10px 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 8px; align-content: start; }
+        .lib-card { background: #222; border: 2px solid #333; border-radius: 6px; padding: 4px; cursor: pointer; position: relative; display: flex; flex-direction: column; gap: 3px; }
+        .lib-card.sel { border-color: #00e5ff; background: #1b2a2e; }
+        .lib-card.on .lib-thumb { outline: 2px solid #3c6; }
+        .lib-thumb { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #111; border-radius: 4px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .lib-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; -webkit-user-drag: none; }
+        .lib-ph { color: #666; font-size: 20px; }
+        .lib-badge { position: absolute; left: 3px; bottom: 3px; background: rgba(40,160,80,0.92); color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+        .lib-check { position: absolute; right: 3px; top: 1px; font-size: 16px; color: #00e5ff; text-shadow: 0 0 3px #000; }
+        .lib-name { font-size: 11px; color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lib-date { font-size: 10px; color: #9ab; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .lib-tg { width: 100% !important; margin: 0 !important; padding: 4px 0 !important; font-size: 11px; }
+        .lib-tg.off { background: #522 !important; color: #f99 !important; }
+        .lib-foot { border-top: 2px solid #333; padding: 8px 14px 10px; background: #1e1e1e; }
+        .lib-more { grid-column: 1 / -1; }
     </style>
 </head>
 <body @contextmenu="handleGlobalContextMenu">
@@ -627,6 +672,168 @@
             <div class="modal-btn-row">
                 <button @click="executeConfirm">{{ ui.confirm }}</button>
                 <button class="secondary" @click="showConfirm=false" v-if="!isAlert">{{ ui.cancel }}</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- A2. 重新排列視窗 -->
+    <div v-if="showArrange" class="modal-overlay" @click.self="showArrange=false">
+        <div class="modal-box" style="width:360px; max-width:92vw;">
+            <h3>{{ ui.resetLayout }}</h3>
+            <div class="arr-label">{{ lang==='zh' ? '排列方式' : 'Arrange by' }}</div>
+            <div class="arr-row">
+                <div class="arr-opt" v-for="m in arrangeModes" :key="m.k" :class="{active: arrangeMode===m.k}" @click="arrangeMode=m.k">{{ lang==='zh' ? m.zh : m.en }}</div>
+            </div>
+            <template v-if="arrangeMode !== 'random'">
+                <div class="arr-label">{{ lang==='zh' ? '方向' : 'Direction' }}</div>
+                <div class="arr-row arr-grid3">
+                    <div class="arr-opt" v-for="d in arrangeDirs" :key="d.k" :class="{active: arrangeDir===d.k}" @click="arrangeDir=d.k">{{ lang==='zh' ? d.zh : d.en }}</div>
+                </div>
+            </template>
+            <div class="arr-opt" style="margin-top:14px; text-align:left; padding:8px 10px;" :class="{active: arrangeFixed}" @click="arrangeFixed=!arrangeFixed">{{ arrangeFixed ? '☑' : '☐' }} {{ lang==='zh' ? '📌 固定節點（只換圖片位置）' : '📌 Keep nodes (swap images only)' }}</div>
+            <div class="arr-hint">{{ arrangeHintText() }}</div>
+            <div class="modal-btn-row">
+                <button @click="confirmArrange">{{ ui.confirm }}</button>
+                <button class="secondary" @click="showArrange=false">{{ ui.cancel }}</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- A3. 批次補檔視窗 -->
+    <div v-if="showFolderRelink" class="modal-overlay" @click.self="closeRelinkMenu">
+        <div class="modal-box" style="width:460px; max-width:94vw;">
+            <h3>{{ ui.relink }}</h3>
+            <input type="file" ref="folderInput" webkitdirectory multiple style="display:none" @change="onFolderInput">
+            <template v-if="folderStage === 'menu'">
+                <div class="arr-opt" style="text-align:left; padding:10px 12px; margin-bottom:8px;" @click="pickRelinkFiles">
+                    <div>📄 {{ lang==='zh' ? '選擇檔案' : 'Choose files' }}</div>
+                    <div class="fr-sub">{{ lang==='zh' ? '自己挑選圖片檔，不需要開放任何資料夾。' : 'Pick image files yourself. No folder access needed.' }}</div>
+                </div>
+                <div class="arr-opt" style="text-align:left; padding:10px 12px;" @click="pickRelinkFolder">
+                    <div>📁 {{ lang==='zh' ? '從資料夾尋找（含子資料夾）' : 'Search a folder (incl. subfolders)' }}</div>
+                    <div class="fr-sub">{{ lang==='zh' ? '依檔名自動比對遺失的圖片，同名檔案可自行選擇路徑。' : 'Matches missing images by file name; you can choose among same-name files.' }}</div>
+                </div>
+                <template v-if="libDirs.length">
+                    <div class="arr-label">{{ L('📌 記住的資料夾（不用再重新選）','📌 Remembered folders (no need to pick again)') }}</div>
+                    <div class="arr-opt" v-for="(d, di) in libDirs" :key="'rd'+di" style="text-align:left; padding:8px 12px; margin-bottom:6px;" @click="relinkFromRemembered(d)">
+                        <div>📁 {{ d.name }}</div>
+                        <div class="fr-sub">{{ L('點一下重新連接（瀏覽器會再確認一次授權）','Click to reconnect (the browser asks you to confirm again)') }}</div>
+                    </div>
+                </template>
+                <div class="arr-opt" style="text-align:left; padding:10px 12px; margin-top:8px;" @click="closeRelinkMenu(); showLibrary = true">
+                    <div>📚 {{ L('開啟圖片庫','Open image library') }} ({{ library.length }})</div>
+                    <div class="fr-sub">{{ L('本次讀取過的所有圖片都在這裡，可自由顯示或暫時移除；讀取其他專案時也會保留。','Everything loaded this session is kept here, also across projects.') }}</div>
+                </div>
+                <div class="arr-hint">{{ folderPrivacyText() }}</div>
+                <div v-if="folderBusy" class="fr-sub" style="margin-bottom:10px;">{{ lang==='zh' ? '讀取資料夾中…' : 'Reading folder…' }}</div>
+                <div class="modal-btn-row"><button class="secondary" @click="closeRelinkMenu">{{ ui.cancel }}</button></div>
+            </template>
+            <template v-else>
+                <div class="arr-hint" style="margin:0 0 8px;">{{ folderSummaryText() }}</div>
+                <div style="max-height:45vh; overflow:auto;">
+                    <div class="fr-row" v-for="(row, i) in folderRows" :key="row.kind + row.id">
+                        <div class="fr-name">{{ row.kind === 'stk' ? '🏷 ' : '' }}{{ row.name }}</div>
+                        <div style="flex:1; min-width:0;">
+                            <select v-if="row.labels.length" class="fr-sel" v-model.number="row.choice">
+                                <option v-for="(lb, ci) in row.labels" :key="ci" :value="ci">{{ lb }}</option>
+                                <option :value="-1">{{ lang==='zh' ? '（不補這張）' : '(skip this one)' }}</option>
+                            </select>
+                            <div v-else class="fr-sub" style="color:#e66;">{{ lang==='zh' ? '❌ 在這個資料夾裡找不到' : '❌ Not found in this folder' }}</div>
+                            <div v-if="row.note" class="fr-sub">{{ row.note }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-btn-row" style="margin-top:14px;">
+                    <button @click="applyFolderRelink" :disabled="folderBusy || !folderRows.some(r => r.choice >= 0)">{{ lang==='zh' ? '補檔' : 'Relink' }}</button>
+                    <button class="secondary" @click="closeRelinkMenu">{{ ui.cancel }}</button>
+                </div>
+            </template>
+        </div>
+    </div>
+
+
+    <!-- A4. 圖片庫抽屜（本次開啟期間保留；資料夾位置記在瀏覽器裡） -->
+    <div v-if="showLibrary" class="lib-panel" @mousedown.stop @touchstart.stop @touchmove.stop @wheel.stop>
+        <input type="file" ref="libFileInput" multiple accept="image/*" style="display:none" @change="onLibFileInput">
+        <input type="file" ref="libFolderInput" webkitdirectory multiple style="display:none" @change="onLibFolderInput">
+        <div class="lib-head">
+            <div class="lib-title">📚 {{ L('圖片庫','Image Library') }}<span class="lib-count">{{ library.length }} · {{ L('畫布上','on canvas') }} {{ canvasLibIds.size }}</span></div>
+            <button class="lib-x" @click="showLibrary=false">✕</button>
+        </div>
+        <div class="lib-tools">
+            <div class="lib-row">
+                <button class="lib-btn" @click="$refs.libFileInput.click()">📄 {{ L('加入圖片檔','Add files') }}</button>
+                <button class="lib-btn" @click="libAddFolder">📁 {{ L('加入資料夾','Add folder') }}</button>
+                <button class="lib-btn secondary" @click="openRelinkMenu">🔗 {{ L('批次補檔','Relink') }}</button>
+            </div>
+            <div class="lib-status" v-if="libWanted.length">📋 {{ L('存檔用到的圖還有','Still missing from the save: ') }}{{ libWanted.length }}{{ L(' 張沒在圖片庫裡（加入原始資料夾後會自動選取）：',' — add the originals folder and they get selected automatically: ') }}{{ libWanted.slice(0,4).map(w => w.name).join('、') }}{{ libWanted.length > 4 ? '…' : '' }}
+                <button class="lib-btn small secondary" @click="libWanted = []">✕</button></div>
+            <template v-if="libDirs.length">
+                <div class="lib-label" style="margin-bottom:3px;">📌 {{ L('記住的資料夾（下次開啟點「重新連接」即可）','Remembered folders (click Reconnect next time)') }}</div>
+                <div class="lib-dir" v-for="(d, di) in libDirs" :key="'ld'+di">
+                    <span class="lib-dir-name" :title="d.name">📁 {{ d.name }}</span>
+                    <button class="lib-btn small" @click="libConnectDir(d)">{{ L('重新連接','Reconnect') }}</button>
+                    <button class="lib-btn small secondary" :title="L('忘記這個資料夾','Forget this folder')" @click="libForgetDir(d)">✕</button>
+                </div>
+            </template>
+            <div class="lib-status">
+                <span v-if="libImporting">⏳ {{ L('掃描資料夾','Scanning') }} {{ libImportDone }} / {{ libImportTotal }}　</span>
+                <span v-if="libNeedsDates && libPending > 0">🔎 {{ L('讀取拍攝日期（依日期排序/篩選才需要）','Reading taken dates (needed for date sort/filter)') }}：{{ library.length - libPending }} / {{ library.length }}　</span>
+                <span v-if="libMsg">{{ libMsg }}</span>
+            </div>
+            <div class="lib-row">
+                <input type="text" v-model="libQuery" :placeholder="L('🔍 搜尋檔名或路徑','🔍 Search name / path')" style="flex:2;">
+                <select v-model="libSort" style="flex:2;">
+                    <option value="date">{{ L('拍攝日期（無則用修改日期）','Taken (else modified)') }}</option>
+                    <option value="mtime">{{ L('修改日期','Modified') }}</option>
+                    <option value="name">{{ L('檔名','Name') }}</option>
+                    <option value="size">{{ L('檔案大小','Size') }}</option>
+                </select>
+                <button class="lib-btn small secondary" @click="libOrder = libOrder === 'asc' ? 'desc' : 'asc'">{{ libOrder === 'asc' ? '↑ ' + L('舊→新','Asc') : '↓ ' + L('新→舊','Desc') }}</button>
+            </div>
+            <div class="lib-row">
+                <span class="lib-label">{{ L('從','From') }}</span><input type="date" v-model="libFrom">
+                <span class="lib-label">{{ L('到','To') }}</span><input type="date" v-model="libTo">
+                <button v-if="libFrom || libTo" class="lib-btn small secondary" @click="libFrom=''; libTo=''">✕</button>
+            </div>
+            <div class="lib-row">
+                <select v-model="libFilter">
+                    <option value="all">{{ L('全部','All') }}</option>
+                    <option value="on">{{ L('只看：已在畫布上','Only: on canvas') }}</option>
+                    <option value="off">{{ L('只看：未顯示 / 已移除','Only: not on canvas') }}</option>
+                </select>
+                <span class="lib-label">{{ libView.length }} {{ L('張','items') }}</span>
+            </div>
+            <div class="lib-hint">📷 = {{ L('拍攝日期（EXIF）','taken date (EXIF)') }}　🕒 = {{ L('檔案修改日期（沒有 EXIF 時）','file modified date (no EXIF)') }}　· {{ L('點一下選取、Shift 點選連續範圍、連點兩下切換顯示','Click to select, Shift-click for a range, double-click to toggle') }}</div>
+        </div>
+        <div class="lib-grid">
+            <div v-if="library.length === 0" class="lib-hint" style="grid-column: 1 / -1; padding: 20px 4px; font-size: 13px;">{{ L('圖片庫是空的。按上面的「加入資料夾」或「加入圖片檔」，本次讀取的圖片都會留在這裡。','The library is empty. Add a folder or files above; everything you load stays here.') }}</div>
+            <div v-for="e in libViewShown" :key="e.id" :data-id="e.id" class="lib-card" :class="{ sel: libSelSet.has(e.id), on: canvasLibIds.has(e.id) }" :title="libTip(e)" @click="libClickCard(e, $event)" @dblclick.prevent="libToggle(e)">
+                <div class="lib-thumb">
+                    <img v-if="e.thumbUrl" :src="e.thumbUrl" loading="lazy" draggable="false">
+                    <div v-else class="lib-ph">{{ e.fail ? '⚠' : '…' }}</div>
+                    <span class="lib-badge" v-if="canvasLibIds.has(e.id)">✓ {{ L('畫布','Canvas') }}</span>
+                    <span class="lib-check">{{ libSelSet.has(e.id) ? '☑' : '☐' }}</span>
+                </div>
+                <div class="lib-name">{{ e.name }}</div>
+                <div class="lib-date">{{ libDateText(e) }}</div>
+                <button class="lib-tg" :class="{ off: canvasLibIds.has(e.id) }" @click.stop="libToggle(e)">{{ canvasLibIds.has(e.id) ? L('移除','Remove') : L('顯示','Show') }}</button>
+            </div>
+            <button v-if="libView.length > libLimit" class="lib-btn secondary lib-more" @click="libLimit += 300">{{ L('顯示更多','Show more') }}（{{ libView.length - libLimit }}）</button>
+        </div>
+        <div class="lib-foot">
+            <div class="lib-row">
+                <span class="lib-label" style="flex:1;">{{ L('已選','Selected') }} {{ libSel.length }}</span>
+                <button class="lib-btn small secondary" @click="libSelectAll">{{ L('全選目前列表','Select all') }}</button>
+                <button class="lib-btn small secondary" :disabled="!libSel.length" @click="libSel = []">{{ L('清除選取','Clear') }}</button>
+            </div>
+            <div class="lib-row">
+                <button class="lib-btn secondary" :disabled="!libSel.length" @click="libImportFromSelected" :title="L('先選取存檔（PNG 上有 logo 的那些），再按這裡：改成選取它們用到的圖','Select save PNGs first, then press: selects the images they use')">📋 {{ L('匯入存檔圖片（先選取存檔）','Import images from selected saves') }}</button>
+            </div>
+            <div class="lib-row" style="margin-bottom:0;">
+                <button class="lib-btn" :disabled="!libSel.length || libBusy" @click="libShowSel">▶ {{ L('顯示選取','Show selected') }}</button>
+                <button class="lib-btn secondary" :disabled="!libSel.length" @click="libHideSel">⏸ {{ L('暫時移除','Remove from canvas') }}</button>
+                <button class="lib-btn danger" :disabled="!libSel.length" @click="libAskForget">🗑 {{ L('從圖庫清除','Delete') }}</button>
             </div>
         </div>
     </div>
@@ -655,34 +862,44 @@
             <div v-if="mode === 'template'">
                 <div class="control-group">
                     <label style="color:var(--accent)">{{ ui.tplSettings }}</label>
-                    <label>中心座標 (Center X / Y)</label>
-                    <div class="row compact">
-                        <div class="col"><input type="number" v-model.number="tplCenterX" @input="updateTemplate" placeholder="X"></div>
-                        <div class="col"><input type="number" v-model.number="tplCenterY" @input="updateTemplate" placeholder="Y"></div>
-                        <button class="secondary small-btn" style="width:auto; padding:5px 10px;" @click="resetTplCenter" title="重置到畫布中心">🎯</button>
+                    <template v-if="tplShows('center')">
+                        <label>{{ lang==='zh' ? '中心座標 (X / Y)' : 'Center (X / Y)' }}</label>
+                        <div class="row compact">
+                            <div class="col"><input type="number" v-model.number="tplCenterX" @input="tplCenterInput" @change="commitTemplate"></div>
+                            <div class="col"><input type="number" v-model.number="tplCenterY" @input="tplCenterInput" @change="commitTemplate"></div>
+                            <button class="secondary small-btn" style="width:auto; padding:5px 10px;" @click="resetTplCenter" :title="lang==='zh' ? '重置到畫布中心' : 'Reset to canvas center'">🎯</button>
+                        </div>
+                    </template>
+                    <label style="color:#FFD700">{{ tplParamLabel('count') }} ({{ tplCount }})</label>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="range" style="flex:1; min-width:0;" v-model.number="tplCount" min="1" :max="tplMax" step="1" @input="tplCountInput" @change="commitTemplate">
+                        <input type="number" style="width:64px;" v-model.number="tplCount" min="1" @input="tplCountInput" @change="commitTemplate">
                     </div>
-                    <label style="color:#FFD700">{{ ui.nodeCount || '圖片數量' }} ({{ tplCount }})</label>
-                    <input type="range" v-model.number="tplCount" min="1" max="50" step="1" @input="updateTemplate">
-                    <label>{{ ui.tplSpacing }} ({{ tplPadding }})</label>
-                    <input type="range" v-model.number="tplPadding" min="50" max="500" @input="updateTemplate">
-                    <label style="color:#00ffaa;">圖片強度 (Strength) ({{ tplStrength }})</label>
-                    <input type="range" v-model.number="tplStrength" min="1" max="10" step="1" @input="updateTemplate">
-                    <label>{{ ui.tplRoundness }} ({{ tplSpacing }})</label>
-                    <input type="range" v-model.number="tplSpacing" min="1" max="20" @input="updateTemplate">
-                    <label>{{ ui.tplJitter }} ({{ tplJitter }})</label>
-                    <input type="range" v-model.number="tplJitter" min="0" max="20" @input="updateTemplate">
+                    <div class="fr-sub" style="margin:2px 0 6px;">{{ tplPoolText() }}</div>
+                    <template v-if="tplShows('padding')"><label>{{ tplParamLabel('padding') }} ({{ tplParamValue('padding') }})</label>
+                    <input type="range" v-model.number="tplPadding" min="50" max="500" @input="updateTemplate" @change="commitTemplate"></template>
+                    <template v-if="tplShows('strength')"><label>{{ tplParamLabel('strength') }} ({{ tplParamValue('strength') }})</label>
+                    <input type="range" v-model.number="tplStrength" min="1" max="10" step="1" @input="updateTemplate" @change="commitTemplate"></template>
+                    <template v-if="tplShows('spacing')"><label>{{ tplParamLabel('spacing') }} ({{ tplParamValue('spacing') }})</label>
+                    <input type="range" v-model.number="tplSpacing" min="1" max="20" @input="updateTemplate" @change="commitTemplate"></template>
+                    <template v-if="tplShows('jitter')"><label>{{ tplParamLabel('jitter') }} ({{ tplParamValue('jitter') }})</label>
+                    <input type="range" v-model.number="tplJitter" min="0" max="20" @input="updateTemplate" @change="commitTemplate"></template>
+                    <div class="row compact" style="margin-top:6px;">
+                        <button class="col secondary small-btn" @click="rerollTemplate">🎲 {{ lang==='zh' ? '換一組' : 'Reroll' }}</button>
+                        <button v-if="tplCount !== tplPoolSize" class="col secondary small-btn" @click="tplShowAll">↺ {{ lang==='zh' ? '全部顯示' : 'Show all' }}</button>
+                    </div>
                 </div>
                 <div class="control-group">
                     <label style="color:var(--accent)">{{ ui.tplSelect }}</label>
                     <div class="row compact">
-                        <button class="col secondary small-btn" @click="applyPreset('flower')">🍕 {{ ui.tplFlower }}</button>
+                        <button class="col secondary small-btn" @click="applyPreset('flower')">🌸 {{ ui.tplFlower }}</button>
                         <button class="col secondary small-btn" @click="applyPreset('radial')">☀ {{ ui.tplRadial }}</button>
                         <button class="col secondary small-btn" @click="applyPreset('grid')">▦ {{ ui.tplGrid }}</button>
                     </div>
                     <div class="row compact">
                         <button class="col secondary small-btn" @click="applyPreset('circle')">🍥 {{ ui.tplCircle }}</button>
-                        <button class="col secondary small-btn" @click="applyPreset('honeycomb')">✿ {{ ui.tplHoneycomb }}</button>
                         <button class="col secondary small-btn" @click="applyPreset('masonry')">💥 {{ ui.tplMasonry }}</button>
+                        <button class="col secondary small-btn" @click="applyPreset('tunnel')">🌀 {{ ui.tplTunnel }}</button>
                     </div>
                 </div>
             </div>
@@ -842,6 +1059,7 @@
                         <span class="info-label">{{ ui.fileSize }}:</span><span class="info-val">{{ formatSize(getSelectedImg().size) }}</span>
                         <span class="info-label">{{ ui.fileName }}:</span><span class="info-val">{{ getSelectedImg().name || '未命名' }} <span v-if="getSelectedImg().isEmpty" style="color:#aaa">({{ ui.emptyCell }})</span></span>
                         <span class="info-label">{{ ui.lastMod }}:</span><span class="info-val">{{ formatDate(getSelectedImg().lastModified) }}</span>
+                        <span class="info-label">{{ L('拍攝日期','Taken') }}:</span><span class="info-val">{{ takenText(getSelectedImg()) }}</span>
                         <span class="info-label">{{ ui.dimensions }}:</span><span class="info-val">{{ getSelectedImg().obj ? getSelectedImg().obj.width + ' x ' + getSelectedImg().obj.height : '-' }}</span>
                     </div>
                 </div>
@@ -880,13 +1098,15 @@
                     <div class="row compact">
                         <div class="col">
                             <label>{{ ui.width }}</label>
-                            <input type="number" v-model.number="outWidth" @change="render">
+                            <input type="number" :value="outWidth" @change="setCanvasSize('w', $event.target)">
                         </div>
                         <div class="col">
                             <label>{{ ui.height }}</label>
-                            <input type="number" v-model.number="outHeight" @change="render">
+                            <input type="number" :value="outHeight" @change="setCanvasSize('h', $event.target)">
                         </div>
                     </div>
+                    <div class="row" style="margin-top:10px"><input type="checkbox" id="cbLockRatio" v-model="lockRatio"><label for="cbLockRatio" style="font-size:14px; color:white;">{{ ui.lockRatio }}</label></div>
+                    <div class="row"><input type="checkbox" id="cbScaleContent" v-model="scaleContent"><label for="cbScaleContent" style="font-size:14px; color:white;">{{ ui.scaleContent }}</label></div>
                 </div>
 
                 <div class="control-group">
@@ -932,6 +1152,7 @@
                 <button class="col secondary" @click="redo" :disabled="historyIndex >= history.length - 1" title="Redo" style="padding: 10px 0;">↪️</button>
                 <button class="col secondary" @click="$refs.fileInput.click()" title="Add Images" style="padding: 10px 0;">➕</button>
                 <button class="col secondary" @click="saveProject" title="Save Project" style="padding: 10px 0;">💾</button>
+                <button class="col secondary" @click="showLibrary = !showLibrary" title="Image Library" style="padding: 10px 0;">📚</button>
             </div>
 
             <!-- 2. 展開狀態：原始完整按鈕面板 -->
@@ -942,10 +1163,13 @@
                 </div>
                 <div class="row" style="margin-top: 10px;">
                     <button class="col" @click="$refs.fileInput.click()">➕ {{ ui.addImages }}</button>
-                    <button class="col secondary" @click="$refs.relinkInput.click()">📂 {{ ui.relink }}</button>
+                    <button class="col secondary" @click="openRelinkMenu">📂 {{ ui.relink }}</button>
                     <input type="file" ref="relinkInput" multiple accept="image/*" style="display:none" @change="handleRelink">
                 </div>
                 <input type="file" ref="fileInput" multiple accept="image/*" style="display:none" @change="handleFiles">
+                <div class="row">
+                    <button class="col secondary" @click="showLibrary = !showLibrary">📚 {{ L('圖片庫','Image Library') }} ({{ library.length }})</button>
+                </div>
                 <div class="row">
                     <button class="secondary col" @click="askReset">{{ ui.resetLayout }}</button>
                     <button class="secondary col" @click="askClear">{{ ui.clearAll }}</button>
@@ -953,7 +1177,7 @@
                 <div class="row" style="margin-top:10px">
                     <button class="secondary col" @click="saveProject">💾 {{ ui.saveProj }}</button>
                     <button class="secondary col" @click="$refs.loadInput.click()">📂 {{ ui.loadProj }}</button>
-                    <input type="file" ref="loadInput" accept=".json" style="display:none" @change="loadProject">
+                    <input type="file" ref="loadInput" accept=".png,.json,image/png,application/json" style="display:none" @change="loadProject">
                 </div>
             </div>
 
@@ -1012,20 +1236,32 @@
             <button class="drawer-main-btn" :class="{active: activeDrawer==='tpl_set'}" @click.stop="activeDrawer = activeDrawer==='tpl_set'?null:'tpl_set'">⚙️</button>
             <div v-if="activeDrawer === 'tpl_set'" class="drawer-content">
                 <label>{{ ui.tplSettings }}</label>
-                <label>Center X / Y</label>
-                <div class="row compact">
-                    <div class="col"><input type="number" v-model.number="tplCenterX" @input="updateTemplate"></div>
-                    <div class="col"><input type="number" v-model.number="tplCenterY" @input="updateTemplate"></div>
-                    <button class="secondary small-btn" @click="resetTplCenter">🎯</button>
+                <template v-if="tplShows('center')">
+                    <label>{{ lang==='zh' ? '中心座標 (X / Y)' : 'Center (X / Y)' }}</label>
+                    <div class="row compact">
+                        <div class="col"><input type="number" v-model.number="tplCenterX" @input="tplCenterInput" @change="commitTemplate"></div>
+                        <div class="col"><input type="number" v-model.number="tplCenterY" @input="tplCenterInput" @change="commitTemplate"></div>
+                        <button class="secondary small-btn" style="width:auto; padding:5px 10px;" @click="resetTplCenter" :title="lang==='zh' ? '重置到畫布中心' : 'Reset to canvas center'">🎯</button>
+                    </div>
+                </template>
+                <label style="color:#FFD700">{{ tplParamLabel('count') }} ({{ tplCount }})</label>
+                <div style="display:flex; gap:6px; align-items:center;">
+                    <input type="range" style="flex:1; min-width:0;" v-model.number="tplCount" min="1" :max="tplMax" step="1" @input="tplCountInput" @change="commitTemplate">
+                    <input type="number" style="width:64px;" v-model.number="tplCount" min="1" @input="tplCountInput" @change="commitTemplate">
                 </div>
-                <label>{{ ui.nodeCount || 'Count' }} ({{ tplCount }})</label>
-                <input type="range" v-model.number="tplCount" min="1" max="50" step="1" @input="updateTemplate">
-                <label>{{ ui.tplSpacing }} ({{ tplPadding }})</label>
-                <input type="range" v-model.number="tplPadding" min="50" max="500" @input="updateTemplate">
-                <label>{{ ui.tplRoundness }} ({{ tplSpacing }})</label>
-                <input type="range" v-model.number="tplSpacing" min="1" max="20" @input="updateTemplate">
-                <label>{{ ui.tplJitter }} ({{ tplJitter }})</label>
-                <input type="range" v-model.number="tplJitter" min="0" max="20" @input="updateTemplate">
+                <div class="fr-sub" style="margin:2px 0 6px;">{{ tplPoolText() }}</div>
+                <template v-if="tplShows('padding')"><label>{{ tplParamLabel('padding') }} ({{ tplParamValue('padding') }})</label>
+                <input type="range" v-model.number="tplPadding" min="50" max="500" @input="updateTemplate" @change="commitTemplate"></template>
+                <template v-if="tplShows('strength')"><label>{{ tplParamLabel('strength') }} ({{ tplParamValue('strength') }})</label>
+                <input type="range" v-model.number="tplStrength" min="1" max="10" step="1" @input="updateTemplate" @change="commitTemplate"></template>
+                <template v-if="tplShows('spacing')"><label>{{ tplParamLabel('spacing') }} ({{ tplParamValue('spacing') }})</label>
+                <input type="range" v-model.number="tplSpacing" min="1" max="20" @input="updateTemplate" @change="commitTemplate"></template>
+                <template v-if="tplShows('jitter')"><label>{{ tplParamLabel('jitter') }} ({{ tplParamValue('jitter') }})</label>
+                <input type="range" v-model.number="tplJitter" min="0" max="20" @input="updateTemplate" @change="commitTemplate"></template>
+                <div class="row compact" style="margin-top:6px;">
+                    <button class="col secondary small-btn" @click="rerollTemplate">🎲 {{ lang==='zh' ? '換一組' : 'Reroll' }}</button>
+                    <button v-if="tplCount !== tplPoolSize" class="col secondary small-btn" @click="tplShowAll">↺ {{ lang==='zh' ? '全部顯示' : 'Show all' }}</button>
+                </div>
             </div>
         </div>
         <div class="drawer-group">
@@ -1033,15 +1269,15 @@
             <div v-if="activeDrawer === 'tpl_pre'" class="drawer-content">
                 <label>{{ ui.tplSelect }}</label>
                 <div class="row compact">
-                    <button class="col secondary small-btn" @click="applyPreset('flower')">🍕 {{ ui.tplFlower }}</button>
+                    <button class="col secondary small-btn" @click="applyPreset('flower')">🌸 {{ ui.tplFlower }}</button>
                     <button class="col secondary small-btn" @click="applyPreset('radial')">☀ {{ ui.tplRadial }}</button>
                     <button class="col secondary small-btn" @click="applyPreset('grid')">▦ {{ ui.tplGrid }}</button>
                 </div>
                 <div class="row compact">
                     <button class="col secondary small-btn" @click="applyPreset('circle')">🍥 {{ ui.tplCircle }}</button>
-                    <button class="col secondary small-btn" @click="applyPreset('honeycomb')">✿ {{ ui.tplHoneycomb }}</button>
                     <button class="col secondary small-btn" @click="applyPreset('masonry')">💥 {{ ui.tplMasonry }}</button>
-                </div>
+                        <button class="col secondary small-btn" @click="applyPreset('tunnel')">🌀 {{ ui.tplTunnel }}</button>
+                    </div>
             </div>
         </div>
     </template>
@@ -1242,6 +1478,12 @@
                     
                     <span class="info-label">{{ ui.fileSize }}:</span>
                     <span class="info-val">{{ formatSize(getSelectedImg().size) }}</span>
+
+                    <span class="info-label">{{ ui.lastMod }}:</span>
+                    <span class="info-val">{{ formatDate(getSelectedImg().lastModified) }}</span>
+
+                    <span class="info-label">{{ L('拍攝日期','Taken') }}:</span>
+                    <span class="info-val">{{ takenText(getSelectedImg()) }}</span>
                     
                     <span class="info-label">{{ ui.dimensions }}:</span>
                     <span class="info-val">{{ getSelectedImg().obj ? getSelectedImg().obj.width + 'x' + getSelectedImg().obj.height : '-' }}</span>
@@ -1257,9 +1499,17 @@
             <div v-if="activeDrawer === 'set_can'" class="drawer-content">
                 <label>{{ ui.canvasSize }}</label>
                 <div class="row compact">
-                    <div class="col"><input type="number" v-model.number="outWidth" @change="render"></div>
+                    <div class="col"><input type="number" :value="outWidth" @change="setCanvasSize('w', $event.target)"></div>
                     <span style="color:#888; font-size:10px;">x</span>
-                    <div class="col"><input type="number" v-model.number="outHeight" @change="render"></div>
+                    <div class="col"><input type="number" :value="outHeight" @change="setCanvasSize('h', $event.target)"></div>
+                </div>
+                <div class="row" style="margin-top:8px">
+                    <input type="checkbox" id="draw_lockRatio" v-model="lockRatio" @click.stop>
+                    <label for="draw_lockRatio" style="margin:0; cursor:pointer;">{{ ui.lockRatio }}</label>
+                </div>
+                <div class="row">
+                    <input type="checkbox" id="draw_scaleContent" v-model="scaleContent" @click.stop>
+                    <label for="draw_scaleContent" style="margin:0; cursor:pointer;">{{ ui.scaleContent }}</label>
                 </div>
             </div>
         </div>
@@ -1289,7 +1539,7 @@
                 <label>{{ ui.fileOps }}</label>
                 <button @click="saveProject">💾 {{ ui.saveProj }}</button>
                 <button class="secondary" @click="$refs.loadInput.click()">📂 {{ ui.loadProj }}</button>
-                <button class="secondary" @click="$refs.relinkInput.click()">🔗 {{ ui.relink }}</button>
+                <button class="secondary" @click="openRelinkMenu">🔗 {{ ui.relink }}</button>
                 <button style="background:white; color:black; margin-top:10px;" @click="download">📥 {{ ui.download }}</button>
                 <button class="danger" style="margin-top:10px" @click="askClear">🗑️ {{ ui.clearAll }}</button>
             </div>
@@ -1310,6 +1560,11 @@
         <!-- 直接執行：加入圖片 -->
         <div class="drawer-group">
             <button class="drawer-main-btn" @click.stop="$refs.fileInput.click()" :title="ui.addImages">➕</button>
+        </div>
+
+        <!-- 圖片庫 -->
+        <div class="drawer-group">
+            <button class="drawer-main-btn" :class="{active: showLibrary}" @click.stop="showLibrary = !showLibrary" :title="L('圖片庫','Image Library')">📚</button>
         </div>
     </div>
 
@@ -1535,7 +1790,7 @@
                     replaceImg: '更換/讀取圖片', swapPos: '交換位置 (點下一個)', scale: '縮放',
                     resetCenter: '回到正中 (Reset)', flip: '翻轉', delete: '刪除', delCell: '刪除格子',
                     cancelSwap: '取消交換',
-                    globalSettings: '全域設定', canvasSize: '畫布尺寸', width: '寬', height: '高',
+                    globalSettings: '全域設定', canvasSize: '畫布尺寸', width: '寬', height: '高', lockRatio: '鎖定長寬比', scaleContent: '內容跟著縮放',
                     bgSettings: '背景設定', bgSolid: '單色', bgGrad: '漸層', color: '顏色', opacity: '透明度', angle: '角度',
                     margin: '外框留白', horizontal: '水平', vertical: '垂直',
                     addImages: '加入圖片', addEmpty: '加入空格', resetLayout: '重新排列', clearAll: '全部清空', relink: '批次補檔',
@@ -1545,7 +1800,7 @@
                     msgClearTitle: '全部清空', msgClearBody: '確定要刪除所有圖片和文字嗎？\n此動作無法復原。',
                     info: '訊息', error: '錯誤',connectNode: '連接/延伸節點 (點擊畫面)',
                     tplSettings: '模板參數', tplSpacing: '間距大小 (Size)', tplRoundness: '隔離強度 (Count)', tplJitter: '隨機抖動 (Chaos)',
-                    tplSelect: '選擇版型 (自動套圖)', tplFlower: '披薩', tplHoneycomb: '花', tplCircle: '鸚鵡螺',
+                    tplSelect: '選擇版型 (自動套圖)', tplFlower: '披薩 / 花', tplCircle: '鸚鵡螺', tplTunnel: '對數隧道',
                     tplFilm: '底片', tplMasonry: '碎形', tplPyramid: '金字塔',
                     // 新增補齊
                     modeSwitch: '切換模式', gridManage: '管理格子', style: '樣式', stickerSettings: '貼圖設定', 
@@ -1569,7 +1824,7 @@
                     replaceImg: 'Replace / Load', swapPos: 'Swap Position', scale: 'Scale',
                     resetCenter: 'Center', flip: 'Flip', delete: 'Delete', delCell: 'Del Cell',
                     cancelSwap: 'Cancel Swap',
-                    globalSettings: 'Global Settings', canvasSize: 'Canvas Size', width: 'W', height: 'H',
+                    globalSettings: 'Global Settings', canvasSize: 'Canvas Size', width: 'W', height: 'H', lockRatio: 'Lock aspect ratio', scaleContent: 'Scale content with canvas',
                     bgSettings: 'Background', bgSolid: 'Solid', bgGrad: 'Gradient', color: 'Color', opacity: 'Opacity', angle: 'Angle',
                     margin: 'Margin', horizontal: 'Hor', vertical: 'Ver',
                     addImages: 'Add Images', addEmpty: 'Add Empty', resetLayout: 'Reset Layout', clearAll: 'Clear All', relink: 'Relink',
@@ -1579,7 +1834,7 @@
                     msgClearTitle: 'Clear All', msgClearBody: 'Remove all images and texts? This cannot be undone.',
                     info: 'Info', error: 'Error',connectNode: 'Connect/Extend Node',
                     tplSettings: 'Template Settings', tplSpacing: 'Gap Size', tplRoundness: 'Buffer Count', tplJitter: 'Chaos',
-                    tplSelect: 'Select Preset (Auto-Fill)', tplFlower: 'Pizza', tplHoneycomb: 'Flower', tplCircle: 'Nautilus',
+                    tplSelect: 'Select Preset (Auto-Fill)', tplFlower: 'Pizza / Flower', tplCircle: 'Nautilus', tplTunnel: 'Log Tunnel',
                     tplFilm: 'Film Strip', tplMasonry: 'Fractal', tplPyramid: 'Pyramid',
                     // 新增補齊
                     modeSwitch: 'Switch Mode', gridManage: 'Manage Grid', style: 'Style', stickerSettings: 'Sticker Settings', 
@@ -1587,7 +1842,7 @@
                 }
             },
 
-            outWidth: 1920, outHeight: 1080,
+            outWidth: 1920, outHeight: 1080, lockRatio: true, scaleContent: true,
             mode: 'layout', 
             viewZoom: 1,
             panX: 0, panY: 0,
@@ -1596,6 +1851,7 @@
             
             tplPadding: 200, tplSpacing: 2, tplJitter: 0, tplCount: 12, tplStrength: 1,
             tplCenterX: 960, tplCenterY: 540, lastTemplateType: 'flower',
+            tplSeed: 20240601, tplReserve: [], tplCountManual: false, tplCenterTouched: false,
             
             bgType: 'solid', bgColor1: '#111111', bgAlpha1: 1, bgColor2: '#333333', bgAlpha2: 1, bgAngle: 135,
             gap: 10, cornerRadius: 0, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0,
@@ -1621,6 +1877,13 @@
             draggedId: null, lastX: 0, lastY: 0,
 
             showConfirm: false, confirmTitle: '', confirmMsg: '', pendingAction: null, isAlert: false,
+            showArrange: false, arrangeMode: 'random', arrangeDir: 'lr', arrangeFixed: false,
+            showFolderRelink: false, folderStage: 'menu', folderRows: [], folderRootName: '', folderFound: 0, folderBusy: false,
+            arrangeModes: [ { k: 'random', zh: '🎲 隨機', en: '🎲 Random' }, { k: 'hue', zh: '🌈 色相', en: '🌈 Hue' }, { k: 'brightness', zh: '🌗 明暗', en: '🌗 Brightness' } ],
+            arrangeDirs: [
+                { k: 'lr', zh: '→ 左到右', en: '→ L to R' }, { k: 'rl', zh: '← 右到左', en: '← R to L' }, { k: 'out', zh: '◎ 中心向外', en: '◎ Outward' },
+                { k: 'tb', zh: '↓ 上到下', en: '↓ Top-down' }, { k: 'bt', zh: '↑ 下到上', en: '↑ Bottom-up' }, { k: 'in', zh: '◉ 外向中心', en: '◉ Inward' }
+            ],
             
             history: [], historyIndex: -1, 
             isUndoing: false,
@@ -1643,9 +1906,55 @@
             lastPinchDist: 0,
             touchCenter: { x: 0, y: 0 },
             lastTapTime: 0, // 新增：用於紀錄上次觸碰時間，判斷雙擊
-            isDrawersOverlapping: false // 新增：偵測抽屜是否重疊
+            isDrawersOverlapping: false, // 新增：偵測抽屜是否重疊
+
+            // ===== 圖片庫（內容只在本次開啟期間保留；資料夾位置另存在 IndexedDB） =====
+            library: [], libSel: [], libDirs: [], showLibrary: false,
+            libSort: 'mtime', libOrder: 'asc', libFilter: 'all', libQuery: '', libFrom: '', libTo: '', libLimit: 300,
+            libWanted: [], libBusy: false, libImporting: false, libImportTotal: 0, libImportDone: 0, libScanning: false, libMsg: '', libLast: null
+        },
+        watch: {
+            // 沒手動調整數量時，圖片數量變動就自動跟上
+            tplPoolSize(n) { if (!this.tplCountManual && this.mode === 'template') this.tplCount = Math.max(1, n); },
+            libFilter() { this.libLimit = 300; }, libQuery() { this.libLimit = 300; }, libFrom() { this.libLimit = 300; },
+            libTo() { this.libLimit = 300; }, libSort() { this.libLimit = 300; }, libOrder() { this.libLimit = 300; },
+            libNeedsDates(v) { if (v) this.libKickDates(); },
+            libViewShown() { this.libObserve(); },
+            showLibrary(v) { if (v) { this._libVis = new Set(); if (this._libIO) { this._libIO.disconnect(); this._libIO = null; } this.libObserve(); } else if (this._libIO) { this._libIO.disconnect(); this._libIO = null; this._libVis = new Set(); } }
         },
         computed: {
+            tplPoolSize() { // 場上有圖的 + 暫存區（不重複）
+                const real = this.images.filter(i => !i.isEmpty);
+                const ids = new Set(real.map(i => i.id));
+                return real.length + this.tplReserve.filter(r => !ids.has(r.id)).length;
+            },
+            tplMax() { return Math.max(50, this.tplPoolSize); },
+            canvasLibIds() { const st = new Set(); this.images.forEach(i => { if (i.libId) st.add(i.libId); }); return st; },
+            libNeedsDates() { return this.libSort === 'date' || !!this.libFrom || !!this.libTo; },
+            libSelSet() { return new Set(this.libSel); },
+            libPending() { let n = 0; this.library.forEach(e => { if (!e.ready) n++; }); return n; },
+            libView() {
+                const q = (this.libQuery || '').trim().toLowerCase();
+                const from = this.libFrom ? new Date(this.libFrom + 'T00:00:00').getTime() : -Infinity;
+                const to = this.libTo ? new Date(this.libTo + 'T23:59:59.999').getTime() : Infinity;
+                const on = this.canvasLibIds, f = this.libFilter, ranged = from !== -Infinity || to !== Infinity;
+                const list = this.library.filter(e => {
+                    if (f === 'on' && !on.has(e.id)) return false;
+                    if (f === 'off' && on.has(e.id)) return false;
+                    if (q && e.name.toLowerCase().indexOf(q) < 0 && (e.path || '').toLowerCase().indexOf(q) < 0) return false;
+                    if (ranged) { const d = this.libDateOf(e); if (d < from || d > to) return false; }
+                    return true;
+                });
+                const dir = this.libOrder === 'asc' ? 1 : -1, sk = this.libSort;
+                const key = e => sk === 'name' ? e.name : (sk === 'mtime' ? e.lastModified : (sk === 'size' ? e.size : this.libDateOf(e)));
+                list.sort((a, b) => {
+                    const x = key(a), y = key(b);
+                    const c = (typeof x === 'string') ? x.localeCompare(y, undefined, { numeric: true }) : (x - y);
+                    return (c || a.name.localeCompare(b.name, undefined, { numeric: true })) * dir;
+                });
+                return list;
+            },
+            libViewShown() { return this.libView.slice(0, this.libLimit); },
             ui() { return this.textMap[this.lang]; },
             selectionBoxStyle() {
                 if (!this.isBoxSelecting) return {};
@@ -1700,9 +2009,12 @@
             }, 150);
             window.addEventListener('mouseup', (e) => this.handleEnd(e));
 
+            this.libLoadDirs(); // 讀回上次記住的資料夾
+
             // --- 完整保留您要求的快捷鍵功能 ---
             window.addEventListener('keydown', (e) => {
                 // 排除正在輸入文字的情況
+                if (e.target && e.target.closest && e.target.closest('.lib-panel')) return; // 圖片庫抽屜內不觸發畫布快捷鍵
                 if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
 
                 // A. 快捷鍵：Undo / Redo
@@ -1729,23 +2041,630 @@
             });
         },
         methods: {
+            // ===== 效能優化：預覽縮圖 / 渲染節流 / 存檔防抖 =====
+            makePreview(imgObj, maxSide = 1280) {
+                const w = imgObj.width, h = imgObj.height;
+                if (!w || !h) return null;
+                if (Math.max(w, h) <= maxSide * 1.2) { // 小圖：直接複製成畫布，讓原圖可以釋放
+                    const c0 = document.createElement('canvas'); c0.width = w; c0.height = h;
+                    c0.getContext('2d').drawImage(imgObj, 0, 0);
+                    return c0;
+                }
+                const sc = maxSide / Math.max(w, h);
+                const tw = Math.max(1, Math.round(w * sc)), th = Math.max(1, Math.round(h * sc));
+                let src = imgObj, sw = w, sh = h;
+                // 逐次減半縮小，品質比一次縮到底好
+                while (sw / 2 > tw) {
+                    const c = document.createElement('canvas');
+                    c.width = Math.round(sw / 2); c.height = Math.round(sh / 2);
+                    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+                    x.drawImage(src, 0, 0, c.width, c.height);
+                    src = c; sw = c.width; sh = c.height;
+                }
+                const out = document.createElement('canvas');
+                out.width = tw; out.height = th;
+                const ox = out.getContext('2d'); ox.imageSmoothingQuality = 'high';
+                ox.drawImage(src, 0, 0, tw, th);
+                return out;
+            },
+            getDrawable(item) {
+                // 編輯時一律用縮圖；原圖只在匯出時由 acquireFull 逐張重新讀取
+                return item.preview || item.obj;
+            },
+            // ===== 省記憶體：只留縮圖 + File 參考，原圖用完即放 =====
+            async decodeFile(file) {
+                // 回傳 { src, width, height, close }；close() 立刻釋放解碼後的點陣圖
+                if (typeof createImageBitmap === 'function') {
+                    let bmp = null;
+                    try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+                    catch (e1) { try { bmp = await createImageBitmap(file); } catch (e2) { bmp = null; } }
+                    if (bmp) return { src: bmp, width: bmp.width, height: bmp.height, close: () => { try { bmp.close(); } catch (e) {} } };
+                }
+                const url = URL.createObjectURL(file);
+                try {
+                    const img = new Image();
+                    await new Promise((res, rej) => { img.onload = res; img.onerror = () => rej(new Error('decode failed')); img.src = url; });
+                    return { src: img, width: img.naturalWidth || img.width, height: img.naturalHeight || img.height,
+                             close: () => { img.onload = img.onerror = null; img.src = ''; URL.revokeObjectURL(url); } };
+                } catch (err) { URL.revokeObjectURL(url); throw err; }
+            },
+            async ingestFile(file) {
+                // 解碼 → 做縮圖 → 立刻釋放原圖。obj 只是記錄原始尺寸的輕量物件
+                const d = await this.decodeFile(file);
+                try {
+                    const pv = this.makePreview(d.src);
+                    return { obj: { width: d.width, height: d.height, lite: true }, preview: pv, file };
+                } finally { d.close(); }
+            },
+            async acquireFull(item) {
+                // 匯出時重新讀取原檔；讀不到就回傳 null（改用縮圖）並記錄
+                const miss = () => { (this._exportFallbacks = this._exportFallbacks || []).push(item.name || '?'); return null; };
+                if (!item.file) return (item.obj && item.obj.lite) ? miss() : null;
+                try { return await this.decodeFile(item.file); }
+                catch (err) { console.warn('原檔讀取失敗，改用縮圖：', item.name, err); return miss(); }
+            },
+            async renderAsync() {
+                const g = this.renderGen(); let r = g.next();
+                while (!r.done) { let v = null; try { v = await r.value; } catch (e) { v = null; } r = g.next(v); }
+            },
+            requestRender() {
+                if (this._raf) return;
+                this._raf = requestAnimationFrame(() => { this._raf = null; this.render(); });
+            },
+            saveStateDebounced() {
+                clearTimeout(this._saveTimer);
+                this._saveTimer = setTimeout(() => { this._saveTimer = null; this.saveState(); }, 300);
+            },
+            flushSave() {
+                if (this._saveTimer) { clearTimeout(this._saveTimer); this._saveTimer = null; this.saveState(); }
+            },
+            // ==========================================================
+            // 圖片庫：本次開啟期間保留所有讀取過的圖片（縮圖 + 檔案參考 + 日期）
+            //   · 圖片庫只存小縮圖（blob URL）與 File 參考，不佔大量記憶體
+            //   · 放上畫布時才產生編輯用預覽；匯出時才重讀原檔
+            //   · 資料夾控制代碼存在 IndexedDB，下次開啟點一下即可重新授權
+            // ==========================================================
+            L(zh, en) { return this.lang === 'zh' ? zh : en; },
+            libAlert(msg) { this.showAlert(this.L('訊息', 'Info'), msg); },
+            libKey(f) { return (f.name || '') + '|' + (f.size || 0) + '|' + (f.lastModified || 0); },
+            libMap() { return this._libKeys || (this._libKeys = new Map()); },
+            libDateOf(e) { return e.taken || e.lastModified || 0; },
+            libDateText(e) {
+                const d = this.libDateOf(e); if (!d) return '-';
+                return (e.taken ? '📷 ' : '🕒 ') + this.formatDate(d);
+            },
+            libTip(e) {
+                const L = (a, b) => this.L(a, b), out = [e.name];
+                if (e.path) out.push(e.path);
+                out.push(L('拍攝日期：', 'Taken: ') + (e.taken ? this.formatDate(e.taken) : (e.ready ? L('無（沒有 EXIF）', 'none (no EXIF)') : L('讀取中…', 'reading…'))));
+                out.push(L('修改日期：', 'Modified: ') + this.formatDate(e.lastModified));
+                out.push(L('大小：', 'Size: ') + this.formatSize(e.size));
+                if (e.w) out.push(L('尺寸：', 'Dimensions: ') + e.w + ' x ' + e.h);
+                return out.join('\n');
+            },
+            libOf(img) { return (img && img.libId) ? (this.library.find(e => e.id === img.libId) || null) : null; },
+            takenOf(img) { const e = this.libOf(img); return (e && e.taken) || (img && img.taken) || null; },
+            takenText(img) {
+                const t = this.takenOf(img); if (t) return this.formatDate(t);
+                const e = this.libOf(img);
+                if (!e) return '-';
+                return e.ready ? this.L('無（沒有 EXIF 拍攝時間）', 'None (no EXIF date)') : this.L('讀取中…', 'Reading…');
+            },
+            setLib(item, id) { this.$set(item, 'libId', id); },
+            libNewEntry(file, path) {
+                this._libSeq = (this._libSeq || 0) + 1;
+                return { id: 'L' + this._libSeq, key: this.libKey(file), name: file.name || '', path: path || '', size: file.size || 0,
+                         lastModified: file.lastModified || 0, taken: null, w: 0, h: 0, thumbUrl: '', ready: false, fail: false, stash: null, file };
+            },
+            // --- 加入圖片庫 ---
+            async libRegister(file, r, path) { // 畫布上讀進來的圖：順便登記到圖片庫，並直接用現成預覽做縮圖
+                const m = this.libMap(); let e = m.get(this.libKey(file));
+                if (!e) { e = this.libNewEntry(file, path); m.set(e.key, e); this.library.push(e); }
+                if (!e.file) e.file = file;
+                if (r && r.obj && r.obj.width) { e.w = r.obj.width; e.h = r.obj.height; }
+                if (r && r.preview && !e.thumbUrl) { try { e.thumbUrl = await this.libThumbFromCanvas(r.preview); } catch (err) {} }
+                if (!e.ready && e.file) { const en = e; this.libReadTaken(en.file).then(t => this.libPush({ e: en, taken: t, dateRead: true, thumbUrl: '', fail: false })).catch(() => {}); }
+                this.libKick();
+                return e;
+            },
+            libImportFiles(files) { // 一組 File（選檔 / 拖曳 / 資料夾 input）
+                const m = this.libMap(), fresh = [];
+                (files || []).forEach(f => {
+                    if (!f || !(f.type || '').startsWith('image')) return;
+                    const k = this.libKey(f), ex = m.get(k);
+                    if (!ex) { const e = this.libNewEntry(f, f.webkitRelativePath || ''); m.set(k, e); fresh.push(e); }
+                    else if (!ex.file) ex.file = f;
+                });
+                for (let i = 0; i < fresh.length; i += 2000) this.library.push(...fresh.slice(i, i + 2000));
+                this.libKick(); this.libMatchWanted();
+                return fresh.length;
+            },
+            async libImportEntries(entries) { // 資料夾掃描結果：{ name, path, getFile() }
+                const m = this.libMap(); let fresh = [], added = 0;
+                this.libImporting = true; this.libImportTotal = entries.length; this.libImportDone = 0;
+                const flush = () => { if (fresh.length) { this.library.push(...fresh); added += fresh.length; fresh = []; } };
+                try {
+                    for (let i = 0; i < entries.length; i++) {
+                        try {
+                            const f = await entries[i].getFile();
+                            const k = this.libKey(f), ex = m.get(k);
+                            if (!ex) { const e = this.libNewEntry(f, entries[i].path); m.set(k, e); fresh.push(e); }
+                            else { if (!ex.file) ex.file = f; if (!ex.path) ex.path = entries[i].path; }
+                        } catch (err) { /* 單一檔案讀不到就略過 */ }
+                        this.libImportDone = i + 1;
+                        if (fresh.length >= 40) { flush(); this.libKick(); }
+                        if (i % 20 === 19) await new Promise(r => setTimeout(r, 0));
+                    }
+                    flush();
+                } finally { this.libImporting = false; }
+                this.libKick(); const hit = this.libMatchWanted();
+                if (hit) this.libMsg = this.L(`已自動選取存檔用到的 ${hit} 張圖` + (this.libWanted.length ? `，還缺 ${this.libWanted.length} 張` : '，全部找到了'), `Auto-selected ${hit} images from the save` + (this.libWanted.length ? `, ${this.libWanted.length} still missing` : ', all found'));
+                return added;
+            },
+            onLibFileInput(e) {
+                const files = Array.from(e.target.files || []); e.target.value = '';
+                const n = this.libImportFiles(files);
+                this.libMsg = this.L(`已加入 ${n} 張（共選了 ${files.length} 個檔案）`, `Added ${n} (of ${files.length} files)`);
+            },
+            onLibFolderInput(e) {
+                const files = Array.from(e.target.files || []).filter(f => (f.type || '').startsWith('image')); e.target.value = '';
+                const n = this.libImportFiles(files);
+                this.libMsg = this.L(`資料夾內有 ${files.length} 張圖片，新增 ${n} 張`, `${files.length} images in folder, ${n} new`);
+            },
+            // --- EXIF 拍攝日期（JPEG / PNG eXIf / WebP EXIF；其他格式沒有就用修改日期） ---
+            parseTiffDate(t) {
+                const le = t[0] === 0x49; if (!le && t[0] !== 0x4D) return null;
+                const dv = new DataView(t.buffer, t.byteOffset, t.byteLength);
+                const u16 = o => dv.getUint16(o, le), u32 = o => dv.getUint32(o, le);
+                if (u16(2) !== 42) return null;
+                const readIfd = off => { const n = u16(off), out = {}; for (let i = 0; i < n; i++) { const p = off + 2 + i * 12; if (p + 12 > t.length) break; out[u16(p)] = { type: u16(p + 2), count: u32(p + 4), voff: p + 8 }; } return out; };
+                const str = ent => { if (!ent || ent.type !== 2 || ent.count < 2) return null; const o = ent.count > 4 ? u32(ent.voff) : ent.voff; if (o + ent.count > t.length) return null; let r = ''; for (let i = 0; i < ent.count - 1; i++) r += String.fromCharCode(t[o + i]); return r; };
+                const ifd0 = readIfd(u32(4));
+                const exif = ifd0[0x8769] ? readIfd(u32(ifd0[0x8769].voff)) : null;
+                const cand = [exif && str(exif[0x9003]), exif && str(exif[0x9004])]; // DateTimeOriginal / DateTimeDigitized
+                for (const c of cand) {
+                    const m = c && /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(c);
+                    if (m && +m[1] > 1900 && +m[2] >= 1 && +m[2] <= 12) { const d = new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]); if (!isNaN(d.getTime())) return d.getTime(); }
+                }
+                return null;
+            },
+            async libReadTaken(file) {
+                try {
+                    const b = new Uint8Array(await file.slice(0, 131072).arrayBuffer()); let tiff = null;
+                    if (b[0] === 0xFF && b[1] === 0xD8) { // JPEG：找 APP1 "Exif"
+                        let p = 2;
+                        while (p + 4 < b.length) {
+                            if (b[p] !== 0xFF) { p++; continue; }
+                            const mk = b[p + 1];
+                            if (mk === 0xFF) { p++; continue; }
+                            if (mk === 0xD8 || mk === 0x01 || (mk >= 0xD0 && mk <= 0xD7)) { p += 2; continue; }
+                            if (mk === 0xDA || mk === 0xD9) break;
+                            const len = (b[p + 2] << 8) | b[p + 3];
+                            if (mk === 0xE1 && b[p + 4] === 0x45 && b[p + 5] === 0x78 && b[p + 6] === 0x69 && b[p + 7] === 0x66 && b[p + 8] === 0 && b[p + 9] === 0) { tiff = b.subarray(p + 10, p + 2 + len); break; }
+                            p += 2 + len;
+                        }
+                    } else if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) { // PNG：eXIf 區塊
+                        let p = 8;
+                        while (p + 12 <= b.length) {
+                            const len = ((b[p] << 24) | (b[p + 1] << 16) | (b[p + 2] << 8) | b[p + 3]) >>> 0;
+                            const nm = String.fromCharCode(b[p + 4], b[p + 5], b[p + 6], b[p + 7]);
+                            if (nm === 'eXIf') { tiff = b.subarray(p + 8, p + 8 + len); break; }
+                            if (nm === 'IDAT' || nm === 'IEND') break;
+                            p += 12 + len;
+                        }
+                    } else if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45) { // WebP：EXIF 區塊
+                        let p = 12;
+                        while (p + 8 <= b.length) {
+                            const len = (b[p + 4] | (b[p + 5] << 8) | (b[p + 6] << 16) | (b[p + 7] << 24)) >>> 0;
+                            const nm = String.fromCharCode(b[p], b[p + 1], b[p + 2], b[p + 3]);
+                            if (nm === 'EXIF') { let o = p + 8; if (b[o] === 0x45 && b[o + 1] === 0x78) o += 6; tiff = b.subarray(o, p + 8 + len); break; }
+                            p += 8 + len + (len & 1);
+                        }
+                    }
+                    return tiff ? this.parseTiffDate(tiff) : null;
+                } catch (err) { return null; }
+            },
+            // --- 縮圖（blob URL，很小） ---
+            libThumbFromCanvas(canvas) {
+                const t = this.makePreview(canvas, 200); if (!t) return Promise.resolve('');
+                const c = document.createElement('canvas'); c.width = t.width; c.height = t.height;
+                const x = c.getContext('2d'); x.fillStyle = '#1b1b1b'; x.fillRect(0, 0, c.width, c.height); x.drawImage(t, 0, 0);
+                return new Promise(res => c.toBlob(b => res(b ? URL.createObjectURL(b) : ''), 'image/jpeg', 0.75));
+            },
+            async libThumbFromFile(file) {
+                let src = null, close = null;
+                try {
+                    if (typeof createImageBitmap === 'function') {
+                        try { const bm = await createImageBitmap(file, { imageOrientation: 'from-image', resizeWidth: 220, resizeQuality: 'medium' }); src = bm; close = () => { try { bm.close(); } catch (e) {} }; } catch (e) { src = null; }
+                    }
+                    if (!src) { const d = await this.decodeFile(file); src = d.src; close = d.close; }
+                    const sc = Math.min(1, 200 / Math.max(src.width, src.height));
+                    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(src.width * sc)); c.height = Math.max(1, Math.round(src.height * sc));
+                    const x = c.getContext('2d'); x.fillStyle = '#1b1b1b'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'medium'; x.drawImage(src, 0, 0, c.width, c.height);
+                    return await new Promise(res => c.toBlob(b => res(b ? URL.createObjectURL(b) : ''), 'image/jpeg', 0.75));
+                } finally { if (close) close(); }
+            },
+            // --- 背景工作：只處理「畫面上看得到（含上下預載一段）」的圖；關著抽屜或沒捲到的完全不讀 ---
+            libObserve() {
+                if (!this.showLibrary) return;
+                this.$nextTick(() => {
+                    const grid = document.querySelector('.lib-grid'); if (!grid || !window.IntersectionObserver) { this._libVis = null; return; }
+                    if (!this._libIO || this._libIORoot !== grid) {
+                        if (this._libIO) this._libIO.disconnect();
+                        this._libIORoot = grid;
+                        this._libIO = new IntersectionObserver(ents => {
+                            if (!this._libVis) this._libVis = new Set();
+                            let ch = false;
+                            ents.forEach(en => { const id = en.target.dataset.id; if (en.isIntersecting) { if (!this._libVis.has(id)) { this._libVis.add(id); ch = true; } } else this._libVis.delete(id); });
+                            if (ch) this.libKick();
+                        }, { root: grid, rootMargin: '700px 0px' }); // 上下各預載約 700px
+                    }
+                    this._libIO.disconnect(); grid.querySelectorAll('.lib-card').forEach(c => this._libIO.observe(c));
+                });
+            },
+            libNextPending() {
+                const vis = this._libVis; if (!vis || !this.showLibrary) return null;
+                const v = this.libView, lim = Math.min(v.length, this.libLimit);
+                for (let i = 0; i < lim; i++) { const e = v[i]; if (vis.has(e.id) && !e._tdone) return e; }
+                return null;
+            },
+            async libProcess(e) { // 一張圖：需要時讀 EXIF 日期 + 做縮圖
+                const p = { e, taken: null, dateRead: false, thumbUrl: '', fail: false };
+                e._tdone = true;
+                try {
+                    if (!e.file) p.fail = true;
+                    else {
+                        if (!e.ready) { try { p.taken = await this.libReadTaken(e.file); } catch (err) { p.taken = null; } p.dateRead = true; }
+                        if (!e.thumbUrl) { try { p.thumbUrl = await this.libThumbFromFile(e.file); if (!p.thumbUrl) p.fail = true; } catch (err) { p.fail = true; } }
+                    }
+                } finally { this.libPush(p); }
+            },
+            libPush(p) { (this._libBuf = this._libBuf || []).push(p); if (!this._libFlushT) this._libFlushT = setTimeout(() => this.libFlush(), 250); },
+            libFlush() {
+                this._libFlushT = null; const buf = this._libBuf || []; this._libBuf = [];
+                buf.forEach(p => {
+                    const e = p.e;
+                    if (e._gone) { if (p.thumbUrl) { try { URL.revokeObjectURL(p.thumbUrl); } catch (err) {} } return; }
+                    if (p.dateRead) { e.taken = p.taken; e.ready = true; }
+                    if (p.thumbUrl) e.thumbUrl = p.thumbUrl; if (p.fail && !e.thumbUrl) e.fail = true;
+                });
+            },
+            async libKick() {
+                if (this.libNeedsDates) this.libKickDates();
+                if (this._libWorking) return; this._libWorking = true;
+                try { let e, n = 0; while ((e = this.libNextPending())) { await this.libProcess(e); if (++n % 3 === 0) await new Promise(r => setTimeout(r, 0)); } }
+                finally { this._libWorking = false; }
+            },
+            async libKickDates() { // 只讀 EXIF（不解碼圖片）；只在使用者依「拍攝日期」排序或篩選時才跑
+                if (this._libDWork) return; this._libDWork = true;
+                try {
+                    let n = 0;
+                    for (const e of this.library) {
+                        if (!this.libNeedsDates) break;
+                        if (e.ready || e._dd) continue; e._dd = true;
+                        if (!e.file) { this.libPush({ e, taken: null, dateRead: true, thumbUrl: '', fail: false }); continue; }
+                        let t = null; try { t = await this.libReadTaken(e.file); } catch (err) {}
+                        this.libPush({ e, taken: t, dateRead: true, thumbUrl: '', fail: false });
+                        if (++n % 20 === 0) await new Promise(r => setTimeout(r, 0));
+                    }
+                } finally { this._libDWork = false; this.library.forEach(e => { e._dd = false; }); }
+            },
+            // --- 存檔：掃描時自動認出 PNG 存檔（資料在結尾的 vpAd 區塊），用它記的檔名 + 大小到圖片庫找原檔 ---
+            async libReadSave(file) {
+                try {
+                    const n = file.size;
+                    if (n < 2000 || n > 40e6 || !(/\.png$/i.test(file.name) || file.type === 'image/png')) return null;
+                    const tl = Math.min(n, 262144), tail = new Uint8Array(await file.slice(n - tl).arrayBuffer());
+                    if (!(tail[tl - 8] === 0x49 && tail[tl - 7] === 0x45 && tail[tl - 6] === 0x4E && tail[tl - 5] === 0x44)) return null; // 結尾必須是 IEND
+                    const dv = new DataView(tail.buffer); let text = null;
+                    for (let i = tl - 20; i >= 4; i--) {
+                        if (tail[i] === 0x76 && tail[i + 1] === 0x70 && tail[i + 2] === 0x41 && tail[i + 3] === 0x64) {
+                            const len = dv.getUint32(i - 4);
+                            if (i + 8 + len === tl - 12) { text = new TextDecoder().decode(tail.subarray(i + 4, i + 4 + len)); break; }
+                        }
+                    }
+                    if (text === null && tail[tl - 17] === 0x7D && n <= 24e6) text = this.extractPngChunk(await file.arrayBuffer(), 'vpAd'); // 資料比尾巴區段長：整檔讀
+                    if (!text) return null;
+                    const data = JSON.parse(text), seen = new Set(), images = [];
+                    (data.images || []).forEach(im => {
+                        if (!im || im.isEmpty || !im.name || /^(Empty Cell|Ghost|RingWall|SpokeWall|VWall)$/.test(im.name)) return;
+                        const k = im.name + '|' + (im.size || 0); if (seen.has(k)) return; seen.add(k);
+                        images.push({ name: im.name, size: im.size || 0, lastModified: im.lastModified || 0, taken: im.taken || null });
+                    });
+                    return { images, w: data.width || 0, h: data.height || 0 };
+                } catch (err) { return null; }
+            },
+            libMatchItems(list) { // 依檔名 + 檔案大小對應圖片庫裡的原檔（存檔本身不算）
+                const byName = new Map();
+                this.library.forEach(e => { const k = e.name.toLowerCase(); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(e); });
+                const picked = [], left = [], used = new Set();
+                list.forEach(w => {
+                    const cands = (byName.get((w.name || '').toLowerCase()) || []).filter(e => !used.has(e.id));
+                    let pick = null;
+                    if (w.size) { const ex = cands.filter(e => e.size === w.size); pick = ex.find(e => w.lastModified && e.lastModified === w.lastModified) || ex[0] || null; }
+                    else if (cands.length === 1) pick = cands[0];
+                    if (pick) { used.add(pick.id); picked.push(pick.id); } else left.push(w);
+                });
+                return { picked, left };
+            },
+            libMatchWanted() { // 之後又加入新圖時，自動補選之前還缺的
+                if (!this.libWanted.length) return 0;
+                const r = this.libMatchItems(this.libWanted); this.libWanted = r.left;
+                if (r.picked.length) { const st = new Set(this.libSel); r.picked.forEach(id => st.add(id)); this.libSel = Array.from(st); }
+                return r.picked.length;
+            },
+            async libImportFromSelected() { // 使用者自己在圖片庫選好存檔（PNG 上有 logo，一眼就認得出來），按鈕才讀
+                const sel = this.libSel.map(id => this.library.find(e => e.id === id)).filter(e => e && e.file);
+                if (!sel.length) return;
+                this.libMsg = this.L('讀取存檔中…', 'Reading saves…');
+                const wanted = [], seen = new Set(); let saves = 0, skipped = 0;
+                for (const e of sel) {
+                    const sv = await this.libReadSave(e.file);
+                    if (!sv) { skipped++; continue; }
+                    saves++; sv.images.forEach(im => { const k = im.name + '|' + im.size; if (!seen.has(k)) { seen.add(k); wanted.push(im); } });
+                }
+                if (!saves) { this.libMsg = this.L('選取的檔案裡沒有專案存檔（也可能是 PNG 被通訊軟體重新壓縮過，資料已遺失）。', 'No project save found in the selection (a PNG recompressed by a messenger loses its data).'); return; }
+                const r = this.libMatchItems(wanted);
+                this.libSel = r.picked; this.libWanted = r.left; this.libLast = null; this.libFilter = 'all';
+                this.libMsg = this.L(`讀了 ${saves} 個存檔` + (skipped ? `（略過 ${skipped} 個不是存檔的檔案）` : '') + `，共用到 ${wanted.length} 張圖，已選取 ${r.picked.length} 張` + (r.left.length ? `，還缺 ${r.left.length} 張（加入原始資料夾後會自動補選）` : '，全部找到了。按「顯示選取」放上畫布。'),
+                                     `Read ${saves} save(s)` + (skipped ? ` (${skipped} non-save skipped)` : '') + `; ${wanted.length} images used, selected ${r.picked.length}` + (r.left.length ? `, ${r.left.length} missing (auto-selected once you add the originals)` : '. Press "Show selected".'));
+            },
+            // --- 選取 ---
+            libClickCard(e, ev) {
+                if (ev && ev.shiftKey && this.libLast) {
+                    const v = this.libView, a = v.findIndex(x => x.id === this.libLast), b = v.findIndex(x => x.id === e.id);
+                    if (a >= 0 && b >= 0) {
+                        const st = new Set(this.libSel);
+                        for (let i = Math.min(a, b); i <= Math.max(a, b); i++) st.add(v[i].id);
+                        this.libSel = Array.from(st); this.libLast = e.id; return;
+                    }
+                }
+                const i = this.libSel.indexOf(e.id);
+                if (i >= 0) this.libSel.splice(i, 1); else this.libSel.push(e.id);
+                this.libLast = e.id;
+            },
+            libSelectAll() { this.libSel = this.libView.map(e => e.id); },
+            libSelIds() { // 依目前列表順序排好（時間排序時，放上畫布的順序就是時間順序）
+                const set = this.libSelSet, seen = new Set(), out = [];
+                this.libView.forEach(e => { if (set.has(e.id)) { out.push(e.id); seen.add(e.id); } });
+                this.libSel.forEach(id => { if (!seen.has(id)) out.push(id); });
+                return out;
+            },
+            // --- 顯示 / 暫時移除 ---
+            libToggle(e) { if (this.canvasLibIds.has(e.id)) this.libHide([e.id]); else this.libShow([e.id]); },
+            libShowSel() {
+                const ids = this.libSelIds().filter(id => !this.canvasLibIds.has(id)); if (!ids.length) return;
+                if (ids.length > 60) {
+                    this.confirmTitle = this.L('一次顯示很多張', 'Showing many images');
+                    this.confirmMsg = this.L(`即將把 ${ids.length} 張圖放上畫布。\n每張編輯用預覽約佔 2~5 MB 記憶體，數量很多時瀏覽器可能變慢甚至當機。\n確定要繼續嗎？`, `About to place ${ids.length} images on the canvas.\nEach edit preview uses roughly 2–5 MB of memory; very large batches can slow or crash the browser.\nContinue?`);
+                    this.pendingAction = 'libShowSel'; this.isAlert = false; this.showConfirm = true; return;
+                }
+                this.libShow(ids);
+            },
+            libShowSelNow() { this.libShow(this.libSelIds().filter(id => !this.canvasLibIds.has(id))); },
+            libHideSel() { this.libHide(this.libSel.slice()); },
+            cellCoverScale(imgId, ow, oh) { // 讓圖片剛好蓋滿這個格子
+                this.updateVoronoi(); if (!this.voronoi) return null;
+                let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+                this.sites.forEach((st, i) => {
+                    if (st.imgId !== imgId) return;
+                    const poly = this.voronoi.cellPolygon(i); if (!poly) return;
+                    poly.forEach(pt => { if (pt[0] < x0) x0 = pt[0]; if (pt[0] > x1) x1 = pt[0]; if (pt[1] < y0) y0 = pt[1]; if (pt[1] > y1) y1 = pt[1]; });
+                });
+                if (!isFinite(x0) || !ow || !oh) return null;
+                return Math.max((x1 - x0) / ow, (y1 - y0) / oh);
+            },
+            async libShow(ids) {
+                if (this.libBusy) return; this.libBusy = true;
+                let ok = 0, fail = 0; const W = this.outWidth, H = this.outHeight;
+                const rnd = () => [W * 0.2 + Math.random() * W * 0.6, H * 0.2 + Math.random() * H * 0.6];
+                // 填入順序與批次導入一致：①檔名對得上的遺失格 ②剩下的先填遺失格、再填空格 ③還有剩才新增格子
+                const targets = new Map(), ph = this.images.filter(i => (i.isEmpty || !i.obj) && !this.isWallImg(i)), rest = [];
+                ids.map(id => this.library.find(x => x.id === id)).filter(e => e && e.file && !e.stash && !this.canvasLibIds.has(e.id) && !this.tplReserve.some(r => r.libId === e.id)).forEach(e => {
+                    const noExt = e.name.split('.').slice(0, -1).join('.');
+                    const k = ph.findIndex(p => p.name === e.name || p.name === noExt);
+                    if (k >= 0) targets.set(e.id, ph.splice(k, 1)[0]); else rest.push(e);
+                });
+                ph.sort((a, b) => (a.isEmpty === b.isEmpty) ? 0 : (a.isEmpty ? 1 : -1));
+                rest.forEach(e => { if (ph.length) targets.set(e.id, ph.shift()); });
+                try {
+                    for (const id of ids) {
+                        if (this.canvasLibIds.has(id)) continue;
+                        const e = this.library.find(x => x.id === id); if (!e) continue;
+                        // (a) 模板減量時暫存起來的圖：原樣放回
+                        const ri = this.tplReserve.findIndex(r => r.libId === id);
+                        if (ri >= 0) {
+                            const item = this.tplReserve.splice(ri, 1)[0]; const pos = rnd();
+                            this.images.push(item); this.sites.push({ id: Date.now() + Math.random(), imgId: item.id, x: pos[0], y: pos[1] });
+                            ok++; continue;
+                        }
+                        if (!e.file) { fail++; continue; }
+                        let r; try { r = await this.ingestFile(e.file); } catch (err) { console.warn('圖片庫：讀取失敗', e.name, err); fail++; e.fail = true; continue; }
+                        if (e.thumbUrl === '' && r.preview) { try { e.thumbUrl = await this.libThumbFromCanvas(r.preview); } catch (err) {} }
+                        const st = e.stash, fit = Math.min(W, H) * 0.75 / Math.max(r.obj.width, r.obj.height);
+                        const hole = targets.get(id) || null;
+                        if (hole) { // (b) 填進遺失格 / 空格（遺失格保留原本的位置與縮放）
+                            const wasEmpty = hole.isEmpty;
+                            hole.obj = r.obj; hole.preview = r.preview; hole.file = e.file; hole.srcData = null;
+                            hole.name = e.name; hole.size = e.size; hole.lastModified = e.lastModified; hole.isEmpty = false;
+                            if (wasEmpty) { hole.x = 0; hole.y = 0; hole.rotation = 0; hole.scaleX = 1; const cs = this.cellCoverScale(hole.id, r.obj.width, r.obj.height); hole.scale = cs ? cs * 1.15 : fit; }
+                            this.setLib(hole, id); this.$set(hole, 'taken', e.taken);
+                            this.imageRegistry[String(hole.id)] = { obj: r.obj, srcData: null, preview: r.preview, file: e.file };
+                        } else { // (c) 新增一格；如果之前移除過，回到原本的位置與設定
+                            const imgId = Date.now() + Math.random();
+                            const item = { id: imgId, libId: id, obj: r.obj, preview: r.preview, file: e.file, srcData: null, name: e.name, size: e.size, lastModified: e.lastModified, taken: e.taken, isEmpty: false,
+                                           x: st ? st.x : 0, y: st ? st.y : 0, scale: st ? st.scale : fit, scaleX: st ? st.scaleX : 1, rotation: st ? st.rotation : 0 };
+                            this.images.push(item);
+                            const pts = (st && st.sites && st.sites.length) ? st.sites : [{ x: rnd()[0], y: rnd()[1] }];
+                            pts.forEach(pt => this.sites.push({ id: Date.now() + Math.random(), imgId, x: pt.x, y: pt.y }));
+                            this.imageRegistry[String(imgId)] = { obj: r.obj, srcData: null, preview: r.preview, file: e.file };
+                        }
+                        ok++;
+                        if (ok % 5 === 0) this.requestRender();
+                    }
+                } finally { this.libBusy = false; }
+                this.render(); this.saveState();
+                if (fail) this.libAlert(this.L(`有 ${fail} 張讀不到原檔（可能已被移動或刪除），沒有放上畫布。`, `${fail} image(s) could not be read (moved or deleted?) and were skipped.`));
+                return ok;
+            },
+            libHide(ids) {
+                const set = new Set(ids), gone = new Set(), n0 = this.images.length;
+                this.images.forEach(img => {
+                    if (!img.libId || !set.has(img.libId)) return;
+                    const e = this.library.find(x => x.id === img.libId);
+                    if (e) e.stash = { sites: this.sites.filter(s => s.imgId === img.id).map(s => ({ x: s.x, y: s.y })), x: img.x, y: img.y, scale: img.scale, scaleX: img.scaleX || 1, rotation: img.rotation || 0 };
+                    gone.add(img.id);
+                });
+                if (gone.size) {
+                    this.sites = this.sites.filter(s => !gone.has(s.imgId));
+                    this.images = this.images.filter(i => !gone.has(i.id));
+                }
+                this.tplReserve = this.tplReserve.filter(r => !(r.libId && set.has(r.libId)));
+                if (!this.images.some(i => i.id === this.selectedImgId)) this.selectedImgId = null;
+                this.selectedImgIds = this.selectedImgIds.filter(id => this.images.some(i => i.id === id));
+                this.selectedSiteIds = this.selectedSiteIds.filter(id => this.sites.some(s => s.id === id));
+                if (!this.selectedSiteIds.includes(this.selectedSiteId)) this.selectedSiteId = null;
+                this.render(); if (gone.size || n0 !== this.images.length) this.saveState();
+                return gone.size;
+            },
+            libAskForget() {
+                if (!this.libSel.length) return;
+                this.confirmTitle = this.L('從圖庫清除', 'Remove from library');
+                this.confirmMsg = this.L(`要把選取的 ${this.libSel.length} 張從圖片庫清除嗎？\n（畫布上有的也會一併移除；不會刪除電腦裡的原始檔案）`, `Remove ${this.libSel.length} selected image(s) from the library?\n(Any on the canvas are removed too; your original files are never deleted.)`);
+                this.pendingAction = 'libForget'; this.isAlert = false; this.showConfirm = true;
+            },
+            libForgetSel() {
+                const ids = this.libSel.slice(), set = new Set(ids); this.libHide(ids);
+                this.library.filter(e => set.has(e.id)).forEach(e => { e._gone = true; if (e.thumbUrl) { try { URL.revokeObjectURL(e.thumbUrl); } catch (err) {} } this.libMap().delete(e.key); });
+                this.library = this.library.filter(e => !set.has(e.id)); this.libSel = []; this.libLast = null;
+            },
+            // --- 專案讀取後：缺的圖先從圖片庫依檔名 + 檔案大小自動補上 ---
+            async libAutoRelink() {
+                if (!this.library.length) return 0;
+                const todo = [...this.images.filter(i => !i.obj && !i.isEmpty && !this.isWallImg(i)).map(it => ({ it, img: true })), ...this.stickers.filter(s => !s.obj).map(it => ({ it, img: false }))];
+                let ok = 0;
+                for (const { it, img } of todo) {
+                    const nm = (it.name || '').toLowerCase(); if (!nm) continue;
+                    const cands = this.library.filter(e => e.file && e.name.toLowerCase() === nm);
+                    let pick = null;
+                    if (it.size) { const ex = cands.filter(e => e.size === it.size); pick = ex.find(e => it.lastModified && e.lastModified === it.lastModified) || ex[0] || null; }
+                    if (!pick && cands.length === 1 && !it.size) pick = cands[0];
+                    if (!pick) continue;
+                    try {
+                        const r = await this.ingestFile(pick.file);
+                        it.obj = r.obj; it.preview = r.preview; it.file = pick.file; it.srcData = null;
+                        if (img) { this.setLib(it, pick.id); it.size = pick.size; it.lastModified = pick.lastModified; }
+                        this.imageRegistry[String(it.id)] = { obj: r.obj, srcData: null, preview: r.preview, file: pick.file };
+                        ok++; this.requestRender();
+                    } catch (err) { console.warn('圖片庫自動補檔失敗：', it.name, err); }
+                }
+                if (ok) { this.render(); this.saveState(); this.libAlert(this.L(`已從圖片庫自動補回 ${ok} 個物件。`, `Restored ${ok} item(s) from the image library.`)); }
+                return ok;
+            },
+            // --- 記住資料夾（IndexedDB 只存控制代碼，不存檔案內容） ---
+            idbOpen() { return new Promise((res, rej) => { try { const rq = indexedDB.open('voronoi-plane', 1); rq.onupgradeneeded = () => { rq.result.createObjectStore('kv'); }; rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); } catch (err) { rej(err); } }); },
+            async idbGet(k) { const db = await this.idbOpen(); return new Promise((res, rej) => { const rq = db.transaction('kv', 'readonly').objectStore('kv').get(k); rq.onsuccess = () => { db.close(); res(rq.result); }; rq.onerror = () => { db.close(); rej(rq.error); }; }); },
+            async idbSet(k, v) { const db = await this.idbOpen(); return new Promise((res, rej) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => { db.close(); res(); }; tx.onerror = tx.onabort = () => { db.close(); rej(tx.error); }; }); },
+            async libLoadDirs() { try { const l = await this.idbGet('dirs'); this.libDirs = Array.isArray(l) ? l.filter(d => d && d.handle) : []; } catch (err) { this.libDirs = []; } },
+            async libSaveDirs() { try { await this.idbSet('dirs', this.libDirs.map(d => ({ name: d.name, handle: d.handle, savedAt: d.savedAt }))); } catch (err) { console.warn('無法記住資料夾：', err); } },
+            async libRememberDir(handle) {
+                const list = [];
+                for (const d of this.libDirs) { let same = false; try { same = await d.handle.isSameEntry(handle); } catch (err) {} if (!same) list.push(d); }
+                list.unshift({ name: handle.name, handle, savedAt: Date.now() });
+                this.libDirs = list.slice(0, 6); await this.libSaveDirs();
+            },
+            async libForgetDir(d) { this.libDirs = this.libDirs.filter(x => x !== d); await this.libSaveDirs(); },
+            async libEnsurePerm(handle) {
+                const opt = { mode: 'read' };
+                if ((await handle.queryPermission(opt)) === 'granted') return true;
+                return (await handle.requestPermission(opt)) === 'granted';
+            },
+            async libScanImport(dir) {
+                this.libScanning = true; this.libMsg = this.L('掃描資料夾中…', 'Scanning folder…');
+                try {
+                    const entries = []; await this.scanDir(dir, dir.name, entries, 0);
+                    const n = await this.libImportEntries(entries);
+                    this.libMsg = this.L(`「${dir.name}」找到 ${entries.length} 張圖片，新增 ${n} 張`, `"${dir.name}": ${entries.length} images found, ${n} new`);
+                } finally { this.libScanning = false; }
+            },
+            async libConnectDir(d) {
+                try {
+                    if (!(await this.libEnsurePerm(d.handle))) { this.libMsg = this.L('沒有取得資料夾的讀取權限。', 'Permission was not granted.'); return; }
+                    await this.libRememberDir(d.handle).catch(() => {});
+                    await this.libScanImport(d.handle);
+                } catch (err) { this.libMsg = this.L('無法讀取這個資料夾（可能已被移動、改名或刪除）：', 'Cannot read this folder (moved, renamed or deleted?): ') + ((err && err.message) || err); }
+            },
+            async libAddFolder() {
+                if (!window.showDirectoryPicker) { this.$refs.libFolderInput.click(); return; } // 非 Chrome 系：一般資料夾選擇（不能記住）
+                let dir;
+                try { dir = await window.showDirectoryPicker({ mode: 'read' }); }
+                catch (err) { if (err && err.name === 'AbortError') return; this.$refs.libFolderInput.click(); return; }
+                await this.libRememberDir(dir).catch(() => {});
+                try { await this.libScanImport(dir); }
+                catch (err) { this.libMsg = this.L('無法讀取資料夾：', 'Cannot read folder: ') + ((err && err.message) || err); }
+            },
+            async relinkFromDir(dir) {
+                this.folderBusy = true;
+                try { const entries = []; await this.scanDir(dir, dir.name, entries, 0); await this.buildFolderRows(entries, dir.name); }
+                catch (err) {
+                    console.warn('資料夾讀取失敗：', err); this.closeRelinkMenu();
+                    this.showAlert(this.ui.uiTitleInfo || '訊息', (this.lang === 'zh' ? '無法讀取資料夾：' : 'Cannot read folder: ') + ((err && err.message) || err));
+                } finally { this.folderBusy = false; }
+            },
+            async relinkFromRemembered(d) {
+                try {
+                    if (!(await this.libEnsurePerm(d.handle))) { this.libAlert(this.L('沒有取得資料夾的讀取權限。', 'Permission was not granted.')); return; }
+                    await this.libRememberDir(d.handle).catch(() => {});
+                } catch (err) { this.libAlert(this.L('無法讀取這個資料夾（可能已被移動、改名或刪除）。', 'Cannot read this folder (moved, renamed or deleted?).')); return; }
+                await this.relinkFromDir(d.handle);
+            },
             toggleSidebar() {
                 this.isSidebarCollapsed = !this.isSidebarCollapsed;
                 this.$nextTick(() => {
                     this.render();
                 });
             },
-            resetTplCenter() { this.tplCenterX = Math.round(this.outWidth / 2); this.tplCenterY = Math.round(this.outHeight / 2); this.updateTemplate(); },
+            resetTplCenter() { this.tplCenterTouched = false; this.tplCenterX = Math.round(this.outWidth / 2); this.tplCenterY = Math.round(this.outHeight / 2); this.updateTemplate(); this.commitTemplate(); },
+            tplCenterInput() { this.tplCenterTouched = true; this.updateTemplate(); },
+            tplCountInput() { const n = Number(this.tplCount); if (!isFinite(n) || n < 1) return; this.tplCountManual = true; this.updateTemplate(); },
+            tplShowAll() { this.tplCountManual = false; this.tplCount = Math.max(1, this.tplPoolSize); this.updateTemplate(); this.commitTemplate(); },
+            rerollTemplate() { this.tplSeed = Math.floor(Math.random() * 2147483646) + 1; this.updateTemplate(); this.commitTemplate(); },
+            makeRng(seed) { let a = (seed >>> 0) || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; },
+            isWallImg(i) { return !!(i && i.isEmpty && /^(Ghost|RingWall|SpokeWall|VWall)$/.test(i.name || '')); },
+            // 每個版型只顯示它真的會用到的參數
+            tplShows(k) {
+                const all = ['flower', 'radial', 'grid', 'circle', 'masonry', 'tunnel'], noGrid = all.filter(t => t !== 'grid');
+                const map = { count: all, jitter: all, center: noGrid, padding: noGrid, strength: noGrid, spacing: ['flower', 'circle', 'tunnel'] };
+                return (map[k] || []).includes(this.lastTemplateType);
+            },
+            tplParamLabel(k) {
+                const t = this.lastTemplateType, zh = this.lang === 'zh';
+                if (k === 'count') return zh ? '圖片數量' : 'Image count';
+                if (k === 'jitter') return zh ? '隨機抖動' : 'Jitter';
+                if (t === 'tunnel') { if (k === 'padding') return zh ? '外圈大小（半徑）' : 'Outer size (radius)'; if (k === 'strength') return zh ? '中心縮小程度（越大中心越小）' : 'Center shrink (higher = smaller center)'; if (k === 'spacing') return zh ? '每圈旋轉偏移（0.5 圈 = 交錯）' : 'Twist per ring'; }
+                if (k === 'padding') return t === 'circle' ? (zh ? '星系大小（半徑）' : 'Spiral size (radius)') : (zh ? '範圍大小（半徑）' : 'Size (radius)');
+                if (k === 'strength') return (t === 'circle' || (t === 'flower' && Math.ceil(this.tplSpacing / 3) === 1)) ? (zh ? '每格節點數（形狀複雜度）' : 'Nodes per image') : (zh ? '格子寬度 / 長度' : 'Cell width / length');
+                if (k === 'spacing') return t === 'flower' ? (zh ? '層數（1 = 披薩，2 以上 = 花）' : 'Layers (1 = pizza, 2+ = flower)') : (t === 'circle' ? (zh ? '螺旋緊度' : 'Spiral tightness') : (zh ? '層數' : 'Layers'));
+                return k;
+            },
+            tplParamValue(k) { if (this.lastTemplateType === 'tunnel' && k === 'spacing') return +(this.tplSpacing * 0.25).toFixed(2); return (k === 'spacing' && this.lastTemplateType === 'flower') ? Math.max(1, Math.ceil(this.tplSpacing / 3)) : this[{ padding: 'tplPadding', strength: 'tplStrength', spacing: 'tplSpacing', jitter: 'tplJitter' }[k]]; },
+            tplPoolText() {
+                const pool = this.tplPoolSize, n = Math.max(1, Math.floor(Number(this.tplCount)) || 1), zh = this.lang === 'zh';
+                if (n < pool) return zh ? `目前共 ${pool} 張圖，顯示 ${n} 張，暫存 ${pool - n} 張（把數量調高就會救回）` : `${pool} images: showing ${n}, ${pool - n} in reserve (raise the count to bring them back)`;
+                if (n > pool) return zh ? `目前共 ${pool} 張圖，另有 ${n - pool} 個空格` : `${pool} images, plus ${n - pool} empty cells`;
+                return zh ? `目前共 ${pool} 張圖，全部顯示` : `${pool} images, all shown`;
+            },
             getNodeColor(s) { if (s.id === this.draggedId) return '#FF4444'; if (this.selectedSiteIds.includes(s.id)) return '#00ffaa'; if (s.imgId === this.selectedImgId) return '#FFD700'; return '#ffffff'; },
             
         saveState() {
                 if (this.isUndoing) return;
+                if (this._saveTimer) { clearTimeout(this._saveTimer); this._saveTimer = null; }
                 
                 // 1. 確保 Registry 包含當前所有有效的圖片實體
                 const allSourceImages = [...this.images, ...this.stickers];
                 allSourceImages.forEach(img => {
                     if (img.obj && !this.imageRegistry[String(img.id)]) {
-                        this.imageRegistry[String(img.id)] = { obj: img.obj, srcData: img.srcData || null };
+                        this.imageRegistry[String(img.id)] = { obj: img.obj, srcData: img.srcData || null, preview: img.preview || null, file: img.file || null };
                     }
                 });
 
@@ -1760,7 +2679,7 @@
                     })),
                     images: this.images.map(img => ({
                         id: img.id, name: img.name, size: img.size, 
-                        lastModified: img.lastModified, isEmpty: img.isEmpty, 
+                        lastModified: img.lastModified, isEmpty: img.isEmpty, libId: img.libId || null, taken: this.takenOf(img), 
                         x: img.x, y: img.y, scale: img.scale, 
                         scaleX: img.scaleX, rotation: img.rotation
                     })),
@@ -1806,7 +2725,7 @@
                 this.images = state.images.map(savedImg => {
                     const registryData = this.imageRegistry[String(savedImg.id)];
                     if (registryData) {
-                        return { ...savedImg, obj: registryData.obj, srcData: registryData.srcData };
+                        return { ...savedImg, obj: registryData.obj, srcData: registryData.srcData, preview: registryData.preview || null, file: registryData.file || null };
                     }
                     return { ...savedImg, obj: null, srcData: null };
                 });
@@ -1816,7 +2735,7 @@
                 this.stickers = savedStickers.map(savedStk => {
                     const registryData = this.imageRegistry[String(savedStk.id)];
                     if (registryData) {
-                        return { ...savedStk, obj: registryData.obj, srcData: registryData.srcData };
+                        return { ...savedStk, obj: registryData.obj, srcData: registryData.srcData, preview: registryData.preview || null, file: registryData.file || null };
                     }
                     return { ...savedStk, obj: null, srcData: null };
                 });
@@ -1834,6 +2753,7 @@
             },
 
             undo() {
+                this.flushSave();
                 if (this.historyIndex > 0) {
                     this.historyIndex--;
                     this.restoreState(this.history[this.historyIndex]);
@@ -1841,20 +2761,34 @@
             },
 
             redo() {
+                this.flushSave();
                 if (this.historyIndex < this.history.length - 1) {
                     this.historyIndex++;
                     this.restoreState(this.history[this.historyIndex]);
                 }
             },            
             async saveFileWithPicker(blob, defaultName, ext) {
+                // 一般下載（不需要檔案選擇器）
+                const fallbackSave = () => {
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a'); link.href = url; link.download = defaultName;
+                    document.body.appendChild(link); link.click(); link.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 60000);
+                };
                 try {
                     if (window.showSaveFilePicker) {
                         const handle = await window.showSaveFilePicker({ suggestedName: defaultName, types: [{ description: 'File', accept: { [ext === 'json' ? 'application/json' : 'image/png']: ['.' + ext] }, }], });
                         const writable = await handle.createWritable(); await writable.write(blob); await writable.close();
                     } else {
-                        const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = defaultName; link.click();
+                        fallbackSave();
                     }
-                } catch (err) { console.log('Save cancelled'); }
+                } catch (err) {
+                    // 只有使用者自己按取消才算取消；其他錯誤（例如在 iframe 內不能開選擇器）改用一般下載
+                    if (err && err.name === 'AbortError') { console.log('Save cancelled'); return; }
+                    console.warn('檔案選擇器存檔失敗，改用一般下載：', err);
+                    try { fallbackSave(); }
+                    catch (e2) { this.showAlert(this.ui.uiTitleInfo || '訊息', '存檔失敗：' + ((e2 && e2.message) || e2)); }
+                }
             },
             toggleLang() { this.lang = this.lang === 'zh' ? 'en' : 'zh'; },
             formatSize(bytes) { if(!bytes || isNaN(bytes)) return '-'; if(bytes === 0) return '0 B'; const k = 1024; const sizes = ['B', 'KB', 'MB', 'GB']; const i = Math.floor(Math.log(bytes) / Math.log(k)); return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i]; },
@@ -1876,6 +2810,7 @@
                 
                 // 移除強制展開側邊欄的邏輯，僅保留設定區塊的展開狀態
                 if (m === 'settings') { this.isGlobalSettingsOpen = true; }
+                if (m === 'template' && !this.tplCountManual) this.tplCount = Math.max(1, this.tplPoolSize); // 進模板先讀取目前的圖片數量
                 
                 this.cancelSwap(); this.render();
             },
@@ -1897,19 +2832,45 @@
             updateMultiText(prop, value) { 
                 let val = value; if (['x', 'y', 'fontSize', 'rotation', 'skewX', 'skewY', 'zIndex', 'strokeWidth'].includes(prop)) { val = parseFloat(value); if (isNaN(val)) return; }
                 this.selectedTextIds.forEach(id => { const t = this.texts.find(text => text.id === id); if (t) t[prop] = val; }); 
-                this.render(); this.saveState(); 
+                this.requestRender(); this.saveStateDebounced(); 
             },
             updateMultiSticker(prop, value) {
                 let val = value; if (['x', 'y', 'scale', 'rotation', 'alpha', 'zIndex'].includes(prop)) { val = parseFloat(value); if (isNaN(val)) return; }
                 this.selectedStickerIds.forEach(id => { const s = this.stickers.find(sticker => sticker.id === id); if (s) s[prop] = val; });
-                this.render(); this.saveState();
+                this.requestRender(); this.saveStateDebounced();
             },
 
+            setCanvasSize(axis, el) {
+                const oldW = this.outWidth, oldH = this.outHeight;
+                const val = Math.round(Number(el.value));
+                if (!isFinite(val) || val < 1) { el.value = axis === 'w' ? oldW : oldH; return; } // 輸入無效就還原
+                let W = oldW, H = oldH;
+                if (axis === 'w') { W = val; if (this.lockRatio) H = Math.max(1, Math.round(val * oldH / oldW)); }
+                else { H = val; if (this.lockRatio) W = Math.max(1, Math.round(val * oldW / oldH)); }
+                if (W === oldW && H === oldH) { el.value = axis === 'w' ? oldW : oldH; return; }
+
+                if (this.scaleContent) {
+                    const kx = W / oldW, ky = H / oldH, k = Math.min(kx, ky); // 位置各軸縮放，大小用統一比例
+                    this.sites.forEach(p => { p.x *= kx; p.y *= ky; });
+                    this.images.forEach(i => { i.x *= kx; i.y *= ky; i.scale *= k; });
+                    this.texts.forEach(t => { t.x *= kx; t.y *= ky; t.fontSize *= k; t.strokeWidth = (t.strokeWidth || 0) * k; });
+                    this.stickers.forEach(t => { t.x *= kx; t.y *= ky; t.scale *= k; });
+                    this.marginLeft *= kx; this.marginRight *= kx; this.marginTop *= ky; this.marginBottom *= ky;
+                    this.gap *= k; this.cornerRadius *= k; this.imgBorderWidth *= k;
+                    this.tplCenterX *= kx; this.tplCenterY *= ky; this.tplPadding *= k;
+                }
+                this.outWidth = W; this.outHeight = H;
+                this.render(); this.fitView(); this.saveState();
+            },
             fitView() { const container = this.$el.querySelector('.canvas-area'); if (!container) return; const padding = 40; const availableW = container.clientWidth - padding; const availableH = container.clientHeight - padding; const scaleW = availableW / this.outWidth; const scaleH = availableH / this.outHeight; let newZoom = Math.min(scaleW, scaleH); newZoom = Math.min(Math.max(newZoom, 0.1), 5); this.viewZoom = parseFloat(newZoom.toFixed(2)); this.panX = 0; this.panY = 0; },
             resetView() { this.viewZoom = 1; this.panX = 0; this.panY = 0; },
             
             updateVoronoi() {
                 if(this.sites.length===0) return;
+                // 節點位置與邊界沒變就不重算
+                const sig = this.outWidth + ',' + this.outHeight + ',' + this.marginLeft + ',' + this.marginTop + ',' + this.marginRight + ',' + this.marginBottom + '|' + this.sites.map(s => s.x + ',' + s.y).join(';');
+                if (sig === this._voroSig && this.voronoi && this.delaunay) return;
+                this._voroSig = sig;
                 const points = this.sites.map(s=>[s.x, s.y]); this.delaunay = d3.Delaunay.from(points);
                 this.voronoi = this.delaunay.voronoi([ this.marginLeft, this.marginTop, this.outWidth - this.marginRight, this.outHeight - this.marginBottom ]);
             },
@@ -1998,6 +2959,11 @@
             // 核心渲染 Render (合併圖層 + 手柄)
             // ==========================================
             render() {
+                if (this._exporting) return; // 匯出進行中，避免干擾畫布
+                const g = this.renderGen(); let r = g.next();
+                while (!r.done) r = g.next(); // 編輯模式不會 yield，同步跑完
+            },
+            *renderGen() {
                 if(!this.ctx) return;
                 const ctx = this.ctx;
                 const w = this.outWidth, h = this.outHeight;
@@ -2033,7 +2999,7 @@
                 ].sort((a, b) => (a.zIndex || 0) - (b.zIndex || 0));
 
                 // --- C. 依序繪製清單 ---
-                renderQueue.forEach(item => {
+                for (const item of renderQueue) {
                     if (item.type === 'grid') {
                         // === 【繪製圖片網格層】修正：重複使用畫布避免記憶體溢出 ===
                         if (!this.offscreenCanvas) {
@@ -2052,8 +3018,8 @@
                         const siteCounts = {}; this.sites.forEach(s => { siteCounts[s.imgId] = (siteCounts[s.imgId] || 0) + 1; });
                         
                         // --- C1. 繪製圖片內容與「內嵌式外框」 ---
-                        this.images.forEach(img => {
-                            const idxs = this.sites.map((s,i)=>s.imgId===img.id?i:-1).filter(i=>i!==-1); if(idxs.length===0) return;
+                        for (const img of this.images) {
+                            const idxs = this.sites.map((s,i)=>s.imgId===img.id?i:-1).filter(i=>i!==-1); if(idxs.length===0) continue;
                             const count = siteCounts[img.id] || 0; 
                             const useSeamless = this.mergeInternal && count > 1;
                             
@@ -2077,7 +3043,12 @@
                                 let cx=0, cy=0; idxs.forEach(i => { cx+=this.sites[i].x; cy+=this.sites[i].y; }); cx /= idxs.length; cy /= idxs.length;
                                 tCtx.save();
                                 tCtx.translate(cx + img.x, cy + img.y); tCtx.rotate(img.rotation * Math.PI/180); tCtx.scale(img.scale * (img.scaleX||1), img.scale);
-                                if(img.obj) { tCtx.drawImage(img.obj, -img.obj.width/2, -img.obj.height/2); } 
+                                if(img.obj) {
+                                    let full = null;
+                                    if (this._fullRes) full = yield this.acquireFull(img); // 匯出：重讀原檔
+                                    try { tCtx.drawImage(full ? full.src : this.getDrawable(img), -img.obj.width/2, -img.obj.height/2, img.obj.width, img.obj.height); }
+                                    finally { if (full) full.close(); } // 畫完立刻釋放
+                                } 
                                 else { 
                                     tCtx.fillStyle = '#222'; tCtx.fillRect(-150, -60, 300, 120); 
                                     tCtx.fillStyle = '#888'; tCtx.textAlign = 'center'; 
@@ -2099,7 +3070,7 @@
                             }
                             
                             tCtx.restore();
-                        });
+                        }
 
                         if(this.gap > 0) {
                             tCtx.save(); tCtx.globalCompositeOperation = 'destination-out'; tCtx.lineWidth = this.gap; tCtx.lineCap = 'round'; tCtx.lineJoin = 'round'; tCtx.strokeStyle = 'rgba(0,0,0,1)';
@@ -2137,7 +3108,7 @@
                         }
                     } else {
                         const t = item._ref;
-                        if (item.type === 'text' && t.id === this.editingTextId) return;
+                        if (item.type === 'text' && t.id === this.editingTextId) continue;
 
                         ctx.save();
                         ctx.translate(t.x, t.y); ctx.rotate(t.rotation * Math.PI / 180);
@@ -2145,7 +3116,10 @@
                         if (item.type === 'sticker') {
                             ctx.scale(t.scale * (t.scaleX || 1), t.scale); ctx.globalAlpha = t.alpha; 
                             if (t.obj) {
-                                ctx.drawImage(t.obj, -t.width/2, -t.height/2);
+                                let full = null;
+                                if (this._fullRes) full = yield this.acquireFull(t);
+                                try { ctx.drawImage(full ? full.src : this.getDrawable(t), -t.width/2, -t.height/2, t.obj.width, t.obj.height); }
+                                finally { if (full) full.close(); }
                             } else {
                                 ctx.fillStyle = '#222'; ctx.fillRect(-t.width/2, -t.height/2, t.width, t.height);
                                 ctx.strokeStyle = '#444'; ctx.lineWidth = 1/t.scale; ctx.strokeRect(-t.width/2, -t.height/2, t.width, t.height);
@@ -2200,7 +3174,7 @@
                         }
                         ctx.restore();
                     }
-                });
+                }
 
                 // --- D. 最頂層：旋轉手柄 ---
                 if (this.mode === 'text' && this.mode !== 'export' && !this.editingTextId) {
@@ -2222,27 +3196,24 @@
             handleFiles(e) { const files = Array.from(e.target.files).filter(f => f.type.startsWith('image')); this.processBatchUpload(files); e.target.value = ''; },
             handleRelink(e) {
                 const files = Array.from(e.target.files); if (files.length === 0) return;
+                this.libImportFiles(files.filter(f => f.type.startsWith('image'))); // 選到的圖片全部進圖片庫
                 let matchCount = 0; 
                 const fileMap = {}; 
                 files.forEach(f => { if(f.type.startsWith('image')) fileMap[f.name] = f; });
 
-                // 處理排版圖片補檔
-                this.images.forEach(img => {
-                    if (!img.obj && !img.isEmpty && fileMap[img.name]) {
-                        const file = fileMap[img.name]; const reader = new FileReader();
-                        reader.onload = (evt) => { const imgObj = new Image(); imgObj.onload = () => { img.obj = imgObj; img.srcData = evt.target.result; img.size = file.size; img.lastModified = file.lastModified; this.imageRegistry[String(img.id)] = { obj: imgObj, srcData: evt.target.result }; this.render(); }; imgObj.src = evt.target.result; };
-                        reader.readAsDataURL(file); matchCount++;
-                    }
-                });
-
-                // 新增：處理貼圖補檔
-                this.stickers.forEach(stk => {
-                    if (!stk.obj && fileMap[stk.name]) {
-                        const file = fileMap[stk.name]; const reader = new FileReader();
-                        reader.onload = (evt) => { const imgObj = new Image(); imgObj.onload = () => { stk.obj = imgObj; stk.srcData = evt.target.result; this.imageRegistry[String(stk.id)] = { obj: imgObj, srcData: evt.target.result }; this.render(); }; imgObj.src = evt.target.result; };
-                        reader.readAsDataURL(file); matchCount++;
-                    }
-                });
+                // 處理補檔（排版圖片 + 貼圖）：逐張解碼，只留縮圖 + 檔案參考
+                let chain = Promise.resolve();
+                const relink = (item, file, isImg) => {
+                    chain = chain.then(() => this.ingestFile(file)).then(async r => {
+                        const en = await this.libRegister(file, r);
+                        item.obj = r.obj; item.preview = r.preview; item.file = file; item.srcData = null;
+                        if (isImg) { item.size = file.size; item.lastModified = file.lastModified; this.setLib(item, en.id); }
+                        this.imageRegistry[String(item.id)] = { obj: r.obj, srcData: null, preview: r.preview, file: file };
+                        this.render();
+                    }).catch(err => console.error('補檔失敗：', file.name, err));
+                };
+                this.images.forEach(img => { if (!img.obj && !img.isEmpty && fileMap[img.name]) { relink(img, fileMap[img.name], true); matchCount++; } });
+                this.stickers.forEach(stk => { if (!stk.obj && fileMap[stk.name]) { relink(stk, fileMap[stk.name], false); matchCount++; } });
 
                 e.target.value = ''; 
                 if(matchCount > 0) this.showAlert(this.ui.uiTitleInfo || '訊息', `成功補檔 ${matchCount} 個物件`); 
@@ -2253,17 +3224,24 @@
             replaceImage(e) {
                 const file = e.target.files[0]; if(!file || !this.selectedImgId) return;
                 if(file.type.startsWith('image')) {
-                    const reader = new FileReader();
-                    reader.onload = (evt) => { const imgObj = new Image(); imgObj.onload = () => { const targetImg = this.getSelectedImg(); if(targetImg) { targetImg.obj = imgObj; targetImg.srcData = evt.target.result; targetImg.name = file.name; targetImg.size = file.size; targetImg.lastModified = file.lastModified; targetImg.isEmpty = false; this.imageRegistry[targetImg.id] = { obj: imgObj, srcData: evt.target.result }; this.render(); this.saveState(); } }; imgObj.src = evt.target.result; };
-                    reader.readAsDataURL(file);
+                    const targetId = this.selectedImgId;
+                    this.ingestFile(file).then(async r => {
+                        const en = await this.libRegister(file, r);
+                        const targetImg = this.images.find(i => i.id === targetId); if (!targetImg) return;
+                        this.setLib(targetImg, en.id);
+                        targetImg.obj = r.obj; targetImg.preview = r.preview; targetImg.file = file; targetImg.srcData = null;
+                        targetImg.name = file.name; targetImg.size = file.size; targetImg.lastModified = file.lastModified; targetImg.isEmpty = false;
+                        this.imageRegistry[targetImg.id] = { obj: r.obj, srcData: null, preview: r.preview, file: file };
+                        this.render(); this.saveState();
+                    }).catch(err => console.error('取代圖片失敗：', err));
                 } e.target.value = '';
             },
             handleDrop(e) { const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image')); if (files.length > 0) this.processBatchUpload(files); },
-            addImg(imgObj, srcData, meta) { const id = Date.now() + Math.random(); const targetSize = Math.min(this.outWidth, this.outHeight) * 0.75; const s = targetSize / Math.max(imgObj.width, imgObj.height); const rx = this.outWidth * 0.2 + Math.random() * (this.outWidth * 0.6); const ry = this.outHeight * 0.2 + Math.random() * (this.outHeight * 0.6); this.sites.push({id: Date.now(), imgId: id, x: rx, y: ry}); this.imageRegistry[id] = { obj: imgObj, srcData: srcData }; this.images.push({ id, obj: imgObj, srcData, name: meta.name || 'Unknown', size: meta.size, lastModified: meta.lastModified, x:0, y:0, scale:s, rotation:0 }); this.selectedImgId = id; this.render(); this.saveState(); },
+            addImg(imgObj, srcData, meta, preview, file, libId) { const id = Date.now() + Math.random(); const targetSize = Math.min(this.outWidth, this.outHeight) * 0.75; const s = targetSize / Math.max(imgObj.width, imgObj.height); const rx = this.outWidth * 0.2 + Math.random() * (this.outWidth * 0.6); const ry = this.outHeight * 0.2 + Math.random() * (this.outHeight * 0.6); this.sites.push({id: Date.now(), imgId: id, x: rx, y: ry}); this.imageRegistry[id] = { obj: imgObj, srcData: srcData, preview: preview || null, file: file || null }; this.images.push({ id, obj: imgObj, preview: preview || null, file: file || null, srcData, name: meta.name || 'Unknown', size: meta.size, lastModified: meta.lastModified, libId: libId || null, taken: meta.taken || null, x:0, y:0, scale:s, rotation:0 }); this.selectedImgId = id; this.requestRender(); this.saveState(); },
             getSelectedImg() { return this.images.find(i=>i.id===this.selectedImgId) || { scale: 1, rotation: 0 }; },
             getPrimarySite() { return this.sites.find(s => s.id === this.selectedSiteId) || {x:0, y:0}; },
             getSelectedSite() { return this.getPrimarySite(); },
-            updateMultiCoords(axis, newVal) { if (isNaN(newVal)) return; const fixedVal = Math.round(newVal); this.selectedSiteIds.forEach(id => { const s = this.sites.find(site => site.id === id); if (s) s[axis] = fixedVal; }); this.render(); this.saveState(); },
+            updateMultiCoords(axis, newVal) { if (isNaN(newVal)) return; const fixedVal = Math.round(newVal); this.selectedSiteIds.forEach(id => { const s = this.sites.find(site => site.id === id); if (s) s[axis] = fixedVal; }); this.requestRender(); this.saveStateDebounced(); },
             activateSwapMode() { if(!this.selectedImgId) return; this.swapSourceId = this.selectedImgId; this.isSwapping = true; },
             cancelSwap() { this.isSwapping = false; this.swapSourceId = null; },
             updateMultiImage(prop, value) {
@@ -2273,8 +3251,8 @@
                     const img = this.images.find(i => i.id === id);
                     if (img) img[prop] = val;
                 });
-                this.render();
-                this.saveState();
+                this.requestRender();
+                this.saveStateDebounced();
             },
 
             centerImg() { 
@@ -2395,8 +3373,8 @@
                 this.selectedImgIds.forEach(id => {
                     const img = this.images.find(i => i.id === id);
                     if (img) {
-                        img.obj = null; img.srcData = null; img.isEmpty = true; 
-                        img.name = 'Empty Cell'; img.size = 0;
+                        img.obj = null; img.preview = null; img.file = null; img.srcData = null; img.isEmpty = true; 
+                        img.name = 'Empty Cell'; img.size = 0; this.setLib(img, null);
                     }
                 });
                 this.render(); 
@@ -2421,7 +3399,7 @@
                 if (files.length === 0) return; 
                 
                 // 找出所有需要被填補的對象（空格子或圖片遺失的格子）
-                let placeholders = this.images.filter(i => i.isEmpty || !i.obj); 
+                let placeholders = this.images.filter(i => (i.isEmpty || !i.obj) && !this.isWallImg(i)); 
                 const tasks = []; 
                 let remainingFiles = Array.from(files);
 
@@ -2457,34 +3435,26 @@
                     tasks.push({ file, target: null });
                 });
 
-                // 統一執行圖片處理
+                // 統一執行圖片處理：一張一張依序解碼，只留縮圖 + 檔案參考，原圖解碼後立即釋放
+                let chain = Promise.resolve();
                 tasks.forEach(task => {
-                    const { file, target } = task; 
-                    const reader = new FileReader(); 
-                    reader.onload = (evt) => { 
-                        const imgObj = new Image(); 
-                        const meta = { name: file.name, size: file.size, lastModified: file.lastModified }; 
-                        imgObj.onload = () => { 
-                            if (target) { 
-                                // 取代現有格子
-                                target.obj = imgObj; 
-                                target.srcData = evt.target.result; 
-                                target.name = meta.name; 
-                                target.size = meta.size; 
-                                target.lastModified = meta.lastModified; 
-                                target.isEmpty = false; // 標記為非空
-                                this.imageRegistry[String(target.id)] = { obj: imgObj, srcData: evt.target.result }; 
-                            } else { 
-                                // 建立全新格子
-                                this.addImg(imgObj, evt.target.result, meta); 
-                            } 
-                            this.render(); 
-                        }; 
-                        imgObj.src = evt.target.result; 
-                    }; 
-                    reader.readAsDataURL(file); 
+                    const { file, target } = task;
+                    const meta = { name: file.name, size: file.size, lastModified: file.lastModified };
+                    chain = chain.then(() => this.ingestFile(file)).then(async r => {
+                        const en = await this.libRegister(file, r);
+                        if (target) {
+                            this.setLib(target, en.id);
+                            target.obj = r.obj; target.preview = r.preview; target.file = file; target.srcData = null;
+                            target.name = meta.name; target.size = meta.size; target.lastModified = meta.lastModified;
+                            target.isEmpty = false;
+                            this.imageRegistry[String(target.id)] = { obj: r.obj, srcData: null, preview: r.preview, file: file };
+                        } else {
+                            this.addImg(r.obj, null, meta, r.preview, file, en.id);
+                        }
+                        this.requestRender();
+                    }).catch(err => { console.error('圖片讀取失敗：', file && file.name, err); });
                 });
-                setTimeout(() => this.saveState(), 500);
+                chain.then(() => this.saveState());
             },
             addText() { 
                 const id = Date.now(); 
@@ -2517,27 +3487,21 @@
             },            
             handleAddSticker(e) {
                 const file = e.target.files[0]; if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (evt) => {
-                    const img = new Image();
-                    const base64Data = evt.target.result; 
-                    img.onload = () => {
-                        const id = Date.now();
-                        this.stickers.push({
-                            id: id, obj: img, srcData: base64Data, 
-                            name: file.name, // 務必保留此行，補檔用
-                            x: this.outWidth / 2, y: this.outHeight / 2,
-                            scale: 1, scaleX: 1, rotation: 0, alpha: 1, width: img.width, height: img.height,
-                            zIndex: this.getNextZIndex(),
-                            type: 'sticker'
-                        });
-                        this.selectedStickerId = id; this.selectedStickerIds = [id];
-                        this.selectedTextId = null; this.selectedTextIds = [];
-                        this.render(); this.saveState();
-                    };
-                    img.src = evt.target.result;
-                };
-                reader.readAsDataURL(file); e.target.value = '';
+                e.target.value = '';
+                this.ingestFile(file).then(r => {
+                    const id = Date.now();
+                    this.stickers.push({
+                        id: id, obj: r.obj, preview: r.preview, file: file, srcData: null,
+                        name: file.name, // 務必保留此行，補檔用
+                        x: this.outWidth / 2, y: this.outHeight / 2,
+                        scale: 1, scaleX: 1, rotation: 0, alpha: 1, width: r.obj.width, height: r.obj.height,
+                        zIndex: this.getNextZIndex(),
+                        type: 'sticker'
+                    });
+                    this.selectedStickerId = id; this.selectedStickerIds = [id];
+                    this.selectedTextId = null; this.selectedTextIds = [];
+                    this.render(); this.saveState();
+                }).catch(err => console.error('貼圖讀取失敗：', err));
             },
             getSelectedSticker() { return this.stickers.find(s => s.id === this.selectedStickerId) || { x:0, y:0, scale:1, rotation:0, alpha:1 }; },
             deleteSticker() { 
@@ -2712,7 +3676,7 @@
                     const s = this.stickers.find(sticker => sticker.id === id);
                     if (['x', 'y', 'rotation', 'zIndex', 'alpha', 'scale'].includes(prop) && s) s[prop] = val;
                 });
-                this.render(); this.saveState();
+                this.requestRender(); this.saveStateDebounced();
             },
 
             deleteText() { this.texts = this.texts.filter(t => !this.selectedTextIds.includes(t.id)); this.selectedTextId = null; this.selectedTextIds = []; this.render(); this.saveState(); },
@@ -3002,11 +3966,11 @@
                                 const imgA = this.images.find(i=>i.id===this.swapSourceId); 
                                 const imgB = this.images.find(i=>i.id===s.imgId); 
                                 if(imgA && imgB) { 
-                                    const tempA = { obj: imgA.obj, srcData: imgA.srcData, name: imgA.name, size: imgA.size, lastModified: imgA.lastModified, isEmpty: imgA.isEmpty };
-                                    imgA.obj = imgB.obj; imgA.srcData = imgB.srcData; imgA.name = imgB.name; imgA.size = imgB.size; imgA.lastModified = imgB.lastModified; imgA.isEmpty = imgB.isEmpty;
-                                    imgB.obj = tempA.obj; imgB.srcData = tempA.srcData; imgB.name = tempA.name; imgB.size = tempA.size; imgB.lastModified = tempA.lastModified; imgB.isEmpty = tempA.isEmpty;
-                                    this.imageRegistry[String(imgA.id)] = { obj: imgA.obj, srcData: imgA.srcData };
-                                    this.imageRegistry[String(imgB.id)] = { obj: imgB.obj, srcData: imgB.srcData };
+                                    const tempA = { libId: imgA.libId || null, file: imgA.file, preview: imgA.preview, obj: imgA.obj, srcData: imgA.srcData, name: imgA.name, size: imgA.size, lastModified: imgA.lastModified, isEmpty: imgA.isEmpty };
+                                    this.setLib(imgA, imgB.libId || null); this.setLib(imgB, tempA.libId); imgA.file = imgB.file; imgA.obj = imgB.obj; imgA.preview = imgB.preview; imgA.srcData = imgB.srcData; imgA.name = imgB.name; imgA.size = imgB.size; imgA.lastModified = imgB.lastModified; imgA.isEmpty = imgB.isEmpty;
+                                    imgB.file = tempA.file; imgB.obj = tempA.obj; imgB.preview = tempA.preview; imgB.srcData = tempA.srcData; imgB.name = tempA.name; imgB.size = tempA.size; imgB.lastModified = tempA.lastModified; imgB.isEmpty = tempA.isEmpty;
+                                    this.imageRegistry[String(imgA.id)] = { obj: imgA.obj, srcData: imgA.srcData, preview: imgA.preview, file: imgA.file };
+                                    this.imageRegistry[String(imgB.id)] = { obj: imgB.obj, srcData: imgB.srcData, preview: imgB.preview, file: imgB.file };
                                     this.cancelSwap(); this.render(); this.saveState(); 
                                 } 
                             } else { 
@@ -3114,11 +4078,11 @@
                     const dy = e.clientY - this.lastY; 
                     this.lastY = e.clientY; 
                     const img = this.getSelectedImg(); 
-                    if (img) { img.scale = Math.max(0.05, img.scale - (dy * 0.01)); this.render(); } 
+                    if (img) { img.scale = Math.max(0.05, img.scale - (dy * 0.01)); this.requestRender(); } 
                     return; 
                 }
                 const pos = this.getPointerPos(e);
-                if (this.isBoxSelecting) { this.boxEnd = { x: pos.x, y: pos.y }; this.render(); return; }
+                if (this.isBoxSelecting) { this.boxEnd = { x: pos.x, y: pos.y }; this.requestRender(); return; }
                 if (this.isUniTransforming) {
                     const t = this.transformStart; 
                     const target = this.selectedStickerId ? this.getSelectedSticker() : this.getSelectedText();
@@ -3127,7 +4091,7 @@
                     const scaleRatio = Math.hypot(pos.x - t.cx, pos.y - t.cy) / t.dist;
                     if (this.selectedStickerId) target.scale = Math.max(0.1, t.scale * scaleRatio); 
                     else target.fontSize = Math.max(10, Math.round(t.fontSize * scaleRatio));
-                    this.render(); return;
+                    this.requestRender(); return;
                 }
 
                 if(!this.draggedId || !this.dragStartInfo) return;
@@ -3158,7 +4122,7 @@
                         if (img) { img.x = item.startX + totalDx; img.y = item.startY + totalDy; }
                     }
                 });
-                this.render();
+                this.requestRender();
             },
             handleEnd(e) {
                 // 結束雙指縮放狀態
@@ -3224,11 +4188,189 @@
                 this.draggedId = null; this.dragStartInfo = null; this.render();
             },
             handleWheel(e) { e.preventDefault(); const zoomSpeed = 0.05; const newZoom = this.viewZoom - (e.deltaY > 0 ? zoomSpeed : -zoomSpeed); this.viewZoom = Math.max(0.1, Math.min(5, newZoom)); },
-            askReset() { this.confirmTitle = this.ui.msgResetTitle; this.confirmMsg = this.ui.msgResetBody; this.pendingAction = 'reset'; this.isAlert = false; this.showConfirm = true; },
+            // ===== 批次補檔：手動選檔 / 從資料夾（含子資料夾）尋找 =====
+            openRelinkMenu() { this.folderStage = 'menu'; this.folderRows = []; this.folderBusy = false; this.showFolderRelink = true; },
+            closeRelinkMenu() { this.showFolderRelink = false; this.folderRows = []; this._folderCands = null; }, // 同時丟掉資料夾控制代碼
+            pickRelinkFiles() { this.closeRelinkMenu(); this.$refs.relinkInput.click(); },
+            folderPrivacyText() {
+                return this.lang === 'zh'
+                    ? '選擇資料夾時，瀏覽器會再向你確認一次。\n• 唯讀：不會修改或刪除你的檔案\n• 不會上傳：全部在你的電腦上處理\n• 只記住資料夾的位置，不含任何檔案內容；下次開啟要再點一次授權，可在圖片庫裡刪除記錄\n• 不想開放資料夾？用上面的「選擇檔案」即可。'
+                    : 'Your browser will ask you to confirm.\n• Read-only: files are never modified or deleted\n• Nothing is uploaded: all processing stays on your computer\n• Only the folder location is remembered (no file contents); you must confirm access again next time, and can forget it in the library\n• Prefer not to share a folder? Use "Choose files" above.';
+            },
+            folderSummaryText() {
+                const total = this.folderRows.length, hit = this.folderRows.filter(r => r.labels.length).length;
+                return this.lang === 'zh'
+                    ? `資料夾「${this.folderRootName}」內共有 ${this.folderFound} 張圖片；${total} 個遺失物件中找到 ${hit} 個。路徑可由下拉選單自行選擇。`
+                    : `"${this.folderRootName}" has ${this.folderFound} images; found ${hit} of ${total} missing items. Choose paths from the dropdowns.`;
+            },
+            async pickRelinkFolder() {
+                if (!window.showDirectoryPicker) { this.$refs.folderInput.click(); return; } // 非 Chrome 系：用一般的資料夾選擇
+                let dir;
+                try { dir = await window.showDirectoryPicker({ mode: 'read' }); }
+                catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                    this.$refs.folderInput.click(); return; // 例如在 iframe 內不能用，退回一般的資料夾選擇
+                }
+                await this.libRememberDir(dir).catch(() => {});
+                await this.relinkFromDir(dir);
+            },
+            async scanDir(dir, path, out, depth) {
+                if (depth > 8 || out.length > 20000) return;
+                for await (const [name, h] of dir.entries()) {
+                    if (h.kind === 'directory') { if (!name.startsWith('.') && name !== 'node_modules') await this.scanDir(h, path + '/' + name, out, depth + 1); }
+                    else if (/\.(png|jpe?g|webp|gif|bmp|avif|tiff?|svg)$/i.test(name)) out.push({ name, path: path + '/' + name, getFile: () => h.getFile() });
+                }
+            },
+            async onFolderInput(e) {
+                const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image'));
+                e.target.value = '';
+                if (!files.length) return;
+                const entries = files.map(f => ({ name: f.name, path: f.webkitRelativePath || f.name, getFile: async () => f }));
+                const root = (files[0].webkitRelativePath || '').split('/')[0] || '';
+                this.folderBusy = true;
+                try { await this.buildFolderRows(entries, root); } finally { this.folderBusy = false; }
+            },
+            async buildFolderRows(entries, rootName) {
+                const zh = this.lang === 'zh';
+                this.libImportEntries(entries); // 這次讀到的所有圖片都先放進圖片庫（背景進行）
+                const key = n => n.toLowerCase(), base = n => key(n).replace(/\.[^.]+$/, '');
+                const byName = new Map(), byBase = new Map();
+                const push = (m, k, e) => { if (!m.has(k)) m.set(k, []); m.get(k).push(e); };
+                entries.forEach(e => { push(byName, key(e.name), e); push(byBase, base(e.name), e); });
+                const items = [
+                    ...this.images.filter(i => !i.obj && !i.isEmpty).map(i => ({ kind: 'img', id: i.id, name: i.name || '', size: i.size })),
+                    ...this.stickers.filter(st => !st.obj).map(st => ({ kind: 'stk', id: st.id, name: st.name || '' }))
+                ];
+                if (!items.length) { // 沒有遺失的圖：只是把資料夾加入圖片庫
+                    this.closeRelinkMenu(); this.showLibrary = true;
+                    this.libMsg = zh ? `「${rootName}」找到 ${entries.length} 張圖片，已加入圖片庫（目前沒有遺失的圖需要補檔）` : `"${rootName}": ${entries.length} images added to the library (nothing missing to relink)`;
+                    return;
+                }
+                this._folderCands = [];
+                const rows = [];
+                for (const it of items) {
+                    const c = [...(byName.get(key(it.name)) || byBase.get(key(it.name)) || [])];
+                    const matched = new Set();
+                    if (it.size) for (const e of c) { try { const f = await e.getFile(); if (f.size === it.size) matched.add(e); } catch (err) {} }
+                    if (matched.size) c.sort((a, b) => (matched.has(b) ? 1 : 0) - (matched.has(a) ? 1 : 0));
+                    this._folderCands.push(c);
+                    rows.push({
+                        kind: it.kind, id: it.id, name: it.name,
+                        labels: c.map(e => e.path + (matched.has(e) ? (zh ? '　✓ 大小相符' : '  ✓ same size') : '')),
+                        choice: c.length ? 0 : -1,
+                        note: c.length > 1 ? (matched.size
+                            ? (zh ? `有 ${c.length} 個同名檔案，已依檔案大小自動選擇` : `${c.length} files share this name; picked by file size`)
+                            : (zh ? `有 ${c.length} 個同名檔案，請確認要用哪一個` : `${c.length} files share this name; please check the path`)) : ''
+                    });
+                }
+                this.folderRows = rows; this.folderRootName = rootName; this.folderFound = entries.length; this.folderStage = 'result';
+            },
+            async applyFolderRelink() {
+                this.folderBusy = true;
+                let ok = 0, fail = 0, skip = 0;
+                const rows = this.folderRows, cands = this._folderCands || [];
+                for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i];
+                    if (row.choice < 0 || !cands[i] || !cands[i][row.choice]) { skip++; continue; }
+                    try {
+                        const file = await cands[i][row.choice].getFile();
+                        const r = await this.ingestFile(file);
+                        const item = (row.kind === 'img' ? this.images : this.stickers).find(x => x.id === row.id);
+                        if (!item) { fail++; continue; }
+                        const en = await this.libRegister(file, r, cands[i][row.choice].path);
+                        if (row.kind === 'img') this.setLib(item, en.id);
+                        item.obj = r.obj; item.preview = r.preview; item.file = file; item.srcData = null;
+                        if (row.kind === 'img') { item.size = file.size; item.lastModified = file.lastModified; }
+                        this.imageRegistry[String(item.id)] = { obj: r.obj, srcData: null, preview: r.preview, file: file };
+                        ok++; this.requestRender();
+                    } catch (err) { console.warn('補檔失敗：', row.name, err); fail++; }
+                }
+                this.folderBusy = false;
+                this.closeRelinkMenu();
+                this.render();
+                if (ok > 0) this.saveState();
+                const zh = this.lang === 'zh';
+                this.showAlert(this.ui.uiTitleInfo || '訊息', zh
+                    ? `成功補檔 ${ok} 個物件` + (fail ? `，失敗 ${fail} 個` : '') + (skip ? `，略過 ${skip} 個` : '')
+                    : `Relinked ${ok}` + (fail ? `, failed ${fail}` : '') + (skip ? `, skipped ${skip}` : ''));
+            },
+            askReset() { this.showArrange = true; },
+            confirmArrange() { this.showArrange = false; this.doReset(this.arrangeMode, this.arrangeDir, this.arrangeFixed); },
+            arrangeHintText() {
+                const zh = this.lang === 'zh';
+                let t;
+                if (this.arrangeMode === 'hue') t = zh ? '依平均色相排序（紅→橙→黃→綠→藍→紫），沿所選方向排列；接近黑白的圖會排在最後。' : 'Sorted by average hue (red → violet) along the direction; near-gray images go last.';
+                else if (this.arrangeMode === 'brightness') t = zh ? '沿所選方向由暗到亮排列；想反過來就選相反的方向。' : 'Dark → bright along the direction; pick the opposite direction to reverse.';
+                else t = zh ? '隨機散佈，並自動推擠成大小接近的格子。' : 'Random scatter, auto-spaced into even cells.';
+                if (this.arrangeFixed) return t + (zh ? '\n※ 節點位置與連線都不動，只交換圖片；每張圖自己的縮放與偏移會跟著圖走。' : '\n* Nodes and links stay; only images are swapped (each image keeps its own scale/offset).');
+                return t + (zh ? '\n※ 會移除自訂控制點並重置圖片位置。' : '\n* Custom points will be removed and image positions reset.');
+            },
+            getImgColorStats(img) {
+                // 從縮圖取平均色（32x32 取樣），結果以縮圖為 key 快取，換圖時自動失效
+                if (!img || img.isEmpty) return null;
+                const src = img.preview || (img.obj && !img.obj.lite ? img.obj : null);
+                if (!src) return null;
+                this._statsCache = this._statsCache || new WeakMap();
+                if (this._statsCache.has(src)) return this._statsCache.get(src);
+                let st = null;
+                try {
+                    const N = 32, c = document.createElement('canvas'); c.width = c.height = N;
+                    const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
+                    x.drawImage(src, 0, 0, N, N);
+                    const d = x.getImageData(0, 0, N, N).data;
+                    let r = 0, g = 0, b = 0, a = 0;
+                    for (let i = 0; i < d.length; i += 4) { const al = d[i + 3] / 255; r += d[i] * al; g += d[i + 1] * al; b += d[i + 2] * al; a += al; }
+                    if (a >= 1) {
+                        const R = r / a / 255, G = g / a / 255, B = b / a / 255;
+                        const mx = Math.max(R, G, B), mn = Math.min(R, G, B), dl = mx - mn, l = (mx + mn) / 2;
+                        let h = 0;
+                        if (dl > 0) { if (mx === R) h = ((G - B) / dl) % 6; else if (mx === G) h = (B - R) / dl + 2; else h = (R - G) / dl + 4; h *= 60; if (h < 0) h += 360; }
+                        const sat = dl === 0 ? 0 : dl / (1 - Math.abs(2 * l - 1));
+                        st = { h, s: sat, l: 0.2126 * R + 0.7152 * G + 0.0722 * B };
+                    }
+                } catch (e) { st = null; }
+                this._statsCache.set(src, st);
+                return st;
+            },
             askClear() { this.confirmTitle = this.ui.msgClearTitle; this.confirmMsg = this.ui.msgClearBody; this.pendingAction = 'clear'; this.isAlert = false; this.showConfirm = true; },
             showAlert(title, msg) { this.confirmTitle = title; this.confirmMsg = msg; this.isAlert = true; this.pendingAction = null; this.showConfirm = true; },
-            executeConfirm() { if(this.isAlert) { this.showConfirm = false; return; } if (this.pendingAction === 'reset') this.doReset(); else if (this.pendingAction === 'clear') this.doClear(); this.showConfirm = false; this.pendingAction = null; },
-            doReset() {
+            executeConfirm() { if(this.isAlert) { this.showConfirm = false; return; } if (this.pendingAction === 'reset') this.doReset(); else if (this.pendingAction === 'clear') this.doClear(); else if (this.pendingAction === 'libForget') this.libForgetSel(); else if (this.pendingAction === 'libShowSel') this.libShowSelNow(); this.showConfirm = false; this.pendingAction = null; },
+            orderImages(imgs, mode) {
+                // random：洗牌；hue / brightness：依顏色統計排序（無法計算的圖放最後）
+                if (mode === 'random') { const a = [...imgs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+                const all = imgs.map(img => ({ img, st: this.getImgColorStats(img) }));
+                const valid = all.filter(o => o.st), bad = all.filter(o => !o.st);
+                let ordered;
+                if (mode === 'hue') {
+                    const chroma = valid.filter(o => o.st.s >= 0.10).sort((a, b) => a.st.h - b.st.h);
+                    const gray = valid.filter(o => o.st.s < 0.10).sort((a, b) => a.st.l - b.st.l);
+                    ordered = [...chroma, ...gray, ...bad];
+                } else {
+                    ordered = [...valid.sort((a, b) => a.st.l - b.st.l), ...bad];
+                }
+                return ordered.map(o => o.img);
+            },
+            rearrangeFixed(mode, dir) {
+                // 固定節點：每張圖目前佔用的節點群組當作「位置槽」，只把圖片換到不同的槽
+                const cx = this.outWidth / 2, cy = this.outHeight / 2;
+                const keyOf = ({
+                    lr: p => p.x, rl: p => -p.x, tb: p => p.y, bt: p => -p.y,
+                    out: p => Math.hypot(p.x - cx, p.y - cy), in: p => -Math.hypot(p.x - cx, p.y - cy)
+                })[dir] || (p => p.x);
+                const slots = [];
+                this.images.forEach(img => {
+                    const ss = this.sites.filter(st => st.imgId === img.id);
+                    if (ss.length) slots.push({ img, sites: ss, x: ss.reduce((t, st) => t + st.x, 0) / ss.length, y: ss.reduce((t, st) => t + st.y, 0) / ss.length });
+                });
+                if (slots.length < 2) return;
+                const ordered = this.orderImages(slots.map(sl => sl.img), mode);
+                if (mode !== 'random') slots.sort((a, b) => keyOf(a) - keyOf(b));
+                slots.forEach((sl, i) => { sl.sites.forEach(st => { st.imgId = ordered[i].id; }); });
+                this.render();
+                this.saveState();
+            },
+            doReset(mode = 'random', dir = 'lr', fixed = false) {
+                if (fixed) { this.rearrangeFixed(mode, dir); return; }
                 this.sites = [];
                 const numImages = this.images.length;
                 if (numImages === 0) return;
@@ -3270,6 +4412,18 @@
                     });
                 }
 
+                // 2.5 依色相 / 明暗重新指定「哪張圖放哪個格子」
+                if (mode === 'hue' || mode === 'brightness') {
+                    const W = this.outWidth, H = this.outHeight, cx = W / 2, cy = H / 2;
+                    const keyOf = ({
+                        lr: p => p.x, rl: p => -p.x, tb: p => p.y, bt: p => -p.y,
+                        out: p => Math.hypot(p.x - cx, p.y - cy), in: p => -Math.hypot(p.x - cx, p.y - cy)
+                    })[dir] || (p => p.x);
+                    const slots = tempSites.map(s => ({ x: s.x, y: s.y })).sort((a, b) => keyOf(a) - keyOf(b));
+                    const ordered = this.orderImages(this.images, mode).map(img => ({ img }));
+                    tempSites = ordered.map((o, i) => ({ id: Date.now() + Math.random() + i, imgId: o.img.id, x: slots[i].x, y: slots[i].y }));
+                }
+
                 // 3. 更新圖片縮放比例與位置
                 this.images.forEach(img => {
                     const targetSize = Math.min(this.outWidth, this.outHeight) * 0.5;
@@ -3286,7 +4440,7 @@
                 this.saveState();
             },
             doClear() { 
-                this.sites = []; this.images = []; this.texts = []; 
+                this.sites = []; this.images = []; this.texts = []; this.tplReserve = []; this.tplCountManual = false; 
                 this.stickers = []; // 確保貼圖被清空
                 
                 // 重置所有選取 ID
@@ -3298,11 +4452,13 @@
                 this.render(); 
                 this.saveState(); 
             },
-            saveProject() { 
+            saveProject() {
+                const hiddenN = this.tplReserve.filter(r => !this.images.some(i => i.id === r.id)).length;
+                if (hiddenN > 0) setTimeout(() => this.showAlert(this.ui.uiTitleInfo || '訊息', this.lang === 'zh' ? `提醒：有 ${hiddenN} 張暫存（目前沒顯示）的圖片，不會存進專案。\n要保留的話，請先把模板的圖片數量調高再儲存。` : `Note: ${hiddenN} reserved (hidden) images are not saved. Raise the template count first to keep them.`), 500); 
                 // 1. 處理底圖格：不儲存 srcData
                 const safeImages = this.images.map(img => ({ 
                     id: img.id, name: img.name, size: img.size, 
-                    lastModified: img.lastModified, isEmpty: img.isEmpty, 
+                    lastModified: img.lastModified, isEmpty: img.isEmpty, libId: img.libId || null, taken: this.takenOf(img), 
                     x: img.x, y: img.y, scale: img.scale, scaleX: img.scaleX, rotation: img.rotation 
                 })); 
                 
@@ -3322,20 +4478,119 @@
                     bgColor2: this.bgColor2, bgAlpha2: this.bgAlpha2, bgAngle: this.bgAngle, 
                     imgBorder: this.imgBorder, imgBorderColor: this.imgBorderColor, 
                     imgBorderWidth: this.imgBorderWidth, imgBorderAlpha: this.imgBorderAlpha, 
+                    showBorders: this.showBorders, mergeInternal: this.mergeInternal, // 顯示輔助線（格線）/ 無縫模式 
                     sites: this.sites, texts: this.texts, 
                     images: safeImages,
                     stickers: safeStickers // 輕量化貼圖列表
                 }; 
-                const blob = new Blob([JSON.stringify(data)], {type: "application/json"}); 
-                this.saveFileWithPicker(blob, `collage-${Date.now()}.json`, 'json'); 
+                this.saveProjectAsPng(JSON.stringify(data));
+            },
+            // ===== PNG 存檔：畫面 + logo，專案資料藏在 PNG 自訂區塊 (vpAd) =====
+            async saveProjectAsPng(jsonText) {
+                const LOGO_TEXT = 'VORONOI PLANE'; // ← 程式名稱 logo 文字，要改在這裡
+                this.finishEdit();
+                const prevMode = this.mode, prevZoom = this.viewZoom, prevPanX = this.panX, prevPanY = this.panY;
+                const sel = { img: this.selectedImgId, txt: this.selectedTextId, txts: [...this.selectedTextIds], site: this.selectedSiteId, sites: [...this.selectedSiteIds], stk: this.selectedStickerId, stks: [...this.selectedStickerIds] };
+                let off;
+                try {
+                    // 1. 以「無選取框」的狀態把目前畫面畫到離屏畫布
+                    this.mode = 'export'; this._thumbExport = true;
+                    this.deselectAll(); this.viewZoom = 1; this.panX = 0; this.panY = 0;
+                    this.updateVoronoi(); this.render();
+                    const c = this.$refs.canvas;
+                    off = document.createElement('canvas'); off.width = c.width; off.height = c.height;
+                    const o = off.getContext('2d'); o.drawImage(c, 0, 0);
+                    // 2. 中央偏下蓋上大 logo
+                    const W = off.width, H = off.height;
+                    let size = Math.min(H * 0.2, W * 0.12);
+                    const fontOf = (px) => `900 ${px}px "Arial Black", "Helvetica Neue", Arial, sans-serif`;
+                    o.font = fontOf(size);
+                    const maxW = W * 0.8; const mw = o.measureText(LOGO_TEXT).width;
+                    if (mw > maxW) { size *= maxW / mw; o.font = fontOf(size); }
+                    const tw = o.measureText(LOGO_TEXT).width;
+                    const cx = W / 2, cy = H * 0.7;
+                    const padX = size * 0.45, padY = size * 0.35;
+                    o.save();
+                    o.fillStyle = 'rgba(0,0,0,0.55)';
+                    const rx = cx - tw / 2 - padX, ry = cy - size / 2 - padY, rw = tw + padX * 2, rh = size + padY * 2, rr = size * 0.3;
+                    o.beginPath(); o.moveTo(rx + rr, ry); o.arcTo(rx + rw, ry, rx + rw, ry + rh, rr); o.arcTo(rx + rw, ry + rh, rx, ry + rh, rr); o.arcTo(rx, ry + rh, rx, ry, rr); o.arcTo(rx, ry, rx + rw, ry, rr); o.closePath(); o.fill();
+                    o.font = fontOf(size); o.textAlign = 'center'; o.textBaseline = 'middle';
+                    o.lineJoin = 'round'; o.lineWidth = size * 0.08; o.strokeStyle = 'rgba(0,0,0,0.9)'; o.strokeText(LOGO_TEXT, cx, cy);
+                    o.fillStyle = '#ffffff'; o.fillText(LOGO_TEXT, cx, cy);
+                    o.restore();
+                } finally {
+                    // 3. 還原編輯狀態
+                    this._thumbExport = false; this.mode = prevMode; this.viewZoom = prevZoom; this.panX = prevPanX; this.panY = prevPanY;
+                    this.selectedImgId = sel.img; this.selectedTextId = sel.txt; this.selectedTextIds = sel.txts;
+                    this.selectedSiteId = sel.site; this.selectedSiteIds = sel.sites; this.selectedStickerId = sel.stk; this.selectedStickerIds = sel.stks;
+                    this.render();
+                }
+                // 4. 轉 PNG 並把專案資料塞進自訂區塊
+                const pngBlob = await new Promise(r => off.toBlob(r, 'image/png'));
+                if (!pngBlob) { alert('存檔失敗：無法產生圖片'); return; }
+                const bytes = new Uint8Array(await pngBlob.arrayBuffer());
+                const out = this.injectPngChunk(bytes, 'vpAd', new TextEncoder().encode(jsonText));
+                this.saveFileWithPicker(new Blob([out], { type: 'image/png' }), `VoronoiPlane-${Date.now()}.png`, 'png');
+            },
+            pngCrc32(buf) {
+                if (!this._crcTable) { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; } this._crcTable = t; }
+                let crc = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) crc = this._crcTable[(crc ^ buf[i]) & 0xFF] ^ (crc >>> 8);
+                return (crc ^ 0xFFFFFFFF) >>> 0;
+            },
+            injectPngChunk(bytes, type, data) {
+                // 找到 IEND 區塊的位置，在它前面插入自訂區塊
+                let pos = 8, iend = -1;
+                while (pos + 8 <= bytes.length) {
+                    const len = new DataView(bytes.buffer, bytes.byteOffset + pos, 4).getUint32(0);
+                    const name = String.fromCharCode(...bytes.slice(pos + 4, pos + 8));
+                    if (name === 'IEND') { iend = pos; break; }
+                    pos += 12 + len;
+                }
+                if (iend < 0) throw new Error('PNG 格式異常');
+                const chunk = new Uint8Array(12 + data.length);
+                const dv = new DataView(chunk.buffer);
+                dv.setUint32(0, data.length);
+                for (let i = 0; i < 4; i++) chunk[4 + i] = type.charCodeAt(i);
+                chunk.set(data, 8);
+                dv.setUint32(8 + data.length, this.pngCrc32(chunk.subarray(4, 8 + data.length)));
+                const res = new Uint8Array(bytes.length + chunk.length);
+                res.set(bytes.subarray(0, iend), 0); res.set(chunk, iend); res.set(bytes.subarray(iend), iend + chunk.length);
+                return res;
+            },
+            extractPngChunk(buffer, type) {
+                const bytes = new Uint8Array(buffer);
+                const sig = [137, 80, 78, 71, 13, 10, 26, 10];
+                if (bytes.length < 8 || sig.some((v, i) => bytes[i] !== v)) return null;
+                let pos = 8;
+                while (pos + 8 <= bytes.length) {
+                    const len = new DataView(bytes.buffer, bytes.byteOffset + pos, 4).getUint32(0);
+                    const name = String.fromCharCode(...bytes.slice(pos + 4, pos + 8));
+                    if (name === type) return new TextDecoder().decode(bytes.subarray(pos + 8, pos + 8 + len));
+                    if (name === 'IEND') break;
+                    pos += 12 + len;
+                }
+                return null;
             },            
-                loadProject(e) { 
-                const file = e.target.files[0]; 
-                if (!file) return; 
-                const reader = new FileReader(); 
-                reader.onload = (evt) => { 
+                loadProject(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                e.target.value = '';
+                // 新格式：PNG（資料藏在自訂區塊）；舊格式：JSON 純文字
+                file.arrayBuffer().then(buf => {
+                    const head = new Uint8Array(buf.slice(0, 8));
+                    const isPng = head[0] === 137 && head[1] === 80 && head[2] === 78 && head[3] === 71;
+                    if (isPng) {
+                        const text = this.extractPngChunk(buf, 'vpAd');
+                        if (text === null) { alert('這張 PNG 裡找不到專案資料（可能不是存檔圖，或已被通訊軟體/修圖軟體重新壓縮而遺失）。'); return; }
+                        this.applyProjectText(text);
+                    } else {
+                        this.applyProjectText(new TextDecoder().decode(buf));
+                    }
+                });
+            },
+            applyProjectText(text) {
                     try {
-                        const data = JSON.parse(evt.target.result); 
+                        const data = JSON.parse(text); 
                         
                         // 1. 清空舊狀態並套用新專案參數 (含全域設定、留白、邊框、背景)
                         Object.assign(this, { 
@@ -3346,11 +4601,13 @@
                             bgType: data.bgType || 'solid', bgColor1: data.bgColor1 || '#111', bgAlpha1: data.bgAlpha1 || 1, 
                             bgColor2: data.bgColor2 || '#333', bgAlpha2: data.bgAlpha2 || 1, bgAngle: data.bgAngle || 135, 
                             imgBorder: data.imgBorder || false, imgBorderColor: data.imgBorderColor || '#fff', 
-                            imgBorderWidth: data.imgBorderWidth || 5, imgBorderAlpha: data.imgBorderAlpha || 1, 
+                            imgBorderWidth: data.imgBorderWidth || 5, imgBorderAlpha: data.imgBorderAlpha || 1,
+                            showBorders: data.showBorders !== undefined ? !!data.showBorders : this.showBorders, // 舊存檔沒有這兩項：維持目前的設定
+                            mergeInternal: data.mergeInternal !== undefined ? !!data.mergeInternal : this.mergeInternal, 
                             sites: data.sites || [], 
                             texts: data.texts || [], 
                             stickers: [], // 明確清空貼圖陣列
-                            images: [],   // 明確清空圖片陣列
+                            images: [], tplReserve: [], tplCountManual: false,   // 明確清空圖片陣列
                             selectedImgId: null, selectedTextId: null, selectedTextIds: [], 
                             selectedSiteId: null, selectedSiteIds: [], selectedStickerId: null, selectedStickerIds: []
                         }); 
@@ -3364,7 +4621,7 @@
 
                         // 3. 重建排版圖片物件與 Registry
                         if (data.images) {
-                            data.images.forEach(imgData => { 
+                            data.images.forEach(imgData => { imgData.libId = null;
                                 if (imgData.srcData) {
                                     const imgObj = new Image();
                                     imgObj.onload = triggerRender;
@@ -3404,14 +4661,12 @@
                             this.render(); 
                             this.fitView();       // 自動縮放畫布適應螢幕
                             this.saveState();     // 儲存為歷史起點
+                            this.libAutoRelink(); // 缺的圖先從圖片庫自動補上
                         });
                     } catch (err) {
                         console.error("Project load error:", err);
                         alert("專案讀取失敗，請確認檔案格式是否正確。");
                     }
-                };
-                reader.readAsText(file); 
-                e.target.value = ''; 
             },
 
             download() {
@@ -3440,13 +4695,19 @@
                 // 歸零畫布以 1:1 匯出
                 this.viewZoom = 1; this.panX = 0; this.panY = 0;
 
-                this.$nextTick(() => {
+                this.$nextTick(async () => {
                     this.updateVoronoi(); // 確保匯出時網格正確
-                    this.render(); 
+                    // 匯出：逐張重新讀取原檔 → 解碼 → 畫上去 → 釋放
+                    this._exporting = true; this._fullRes = true; this._exportFallbacks = [];
+                    try { await this.renderAsync(); }
+                    catch (err) { console.error('匯出繪製失敗：', err); }
+                    finally { this._fullRes = false; } 
                     setTimeout(() => {
                         this.$refs.canvas.toBlob(async (blob) => {
                             if (blob) {
                                 await this.saveFileWithPicker(blob, `collage-${Date.now()}.png`, 'png');
+                            } else {
+                                this.showAlert(this.ui.uiTitleInfo || '訊息', `無法產生圖片（${this.outWidth} × ${this.outHeight}）。\n尺寸可能超過瀏覽器的畫布上限，或記憶體不足，請調小畫布尺寸再試。`);
                             }
                             
                             // 恢復匯出前的所有狀態
@@ -3462,6 +4723,9 @@
                             this.selectedSiteIds = selectionCache.sites;
                             this.selectedStickerId = selectionCache.stk;
                             this.selectedStickerIds = selectionCache.stks;
+                            this._exporting = false;
+                            const fb = this._exportFallbacks || []; this._exportFallbacks = [];
+                            if (fb.length) setTimeout(() => this.showAlert(this.ui.uiTitleInfo || '訊息', `有 ${fb.length} 張圖讀不到原檔（可能已被移動或刪除），已改用縮圖匯出：${fb.slice(0, 5).join('、')}${fb.length > 5 ? '…' : ''}`), 300);
                             
                             this.render(); 
                         }, 'image/png', 1.0);
@@ -3469,30 +4733,57 @@
                 });
             },
             toggleConnectMode() { if (!this.selectedImgId) return; this.isConnecting = !this.isConnecting; this.isBoxSelecting = false; this.isSwapping = false; },
-            updateTemplate() { if (this.mode === 'template' && this.lastTemplateType) this.applyPreset(this.lastTemplateType); },
-            applyPreset(type) {
+            updateTemplate() { // 拖滑桿時只即時預覽（節流），不存復原紀錄
+                if (this.mode !== 'template' || !this.lastTemplateType) return;
+                this._tplDirty = true;
+                if (this._tplRaf) return;
+                this._tplRaf = requestAnimationFrame(() => { this._tplRaf = null; this.applyPreset(this.lastTemplateType, true); });
+            },
+            commitTemplate() { // 放開滑桿時才存一筆復原紀錄
+                if (this.mode !== 'template' || !this.lastTemplateType) return;
+                if (!(Number(this.tplCount) >= 1)) this.tplCount = 1;
+                if (this._tplRaf) { cancelAnimationFrame(this._tplRaf); this._tplRaf = null; this.applyPreset(this.lastTemplateType, true); }
+                if (this._tplDirty) { this._tplDirty = false; this.saveState(); }
+            },
+            applyPreset(type, noSave = false) {
                 const isUpdateMode = (this.lastTemplateType === type && this.lastTplCount === this.tplCount); this.lastTemplateType = type; this.lastTplCount = this.tplCount;
-                const w = this.outWidth, h = this.outHeight, cx = this.tplCenterX, cy = this.tplCenterY, totalCount = this.tplCount; 
+                const w = this.outWidth, h = this.outHeight;
+                if (!this.tplCenterTouched) { this.tplCenterX = Math.round(w / 2); this.tplCenterY = Math.round(h / 2); } // 沒手動改過中心 → 跟著畫布中心
+                const cx = this.tplCenterX, cy = this.tplCenterY, totalCount = Math.min(2000, Math.max(1, Math.floor(Number(this.tplCount)) || 1));
                 const calcLayers = Math.max(1, Math.ceil(this.tplSpacing / 3)); const baseInnerR = 50; const maxR = baseInnerR + this.tplPadding * 1.8; const fatness = 0.5 + (this.tplStrength / 10) * 2.0; const jitter = this.tplJitter;
-                let imgQueue = []; if (isUpdateMode) { this.images = this.images.filter(img => !img.isEmpty && img.name !== 'Ghost' && img.name !== 'RingWall' && img.name !== 'SpokeWall' && img.name !== 'VWall'); this.sites = []; } else { imgQueue = this.images.filter(i => !i.isEmpty).map(img => ({ ...img, x: 0, y: 0, scale: 1, rotation: 0 })); this.sites = []; this.images = []; this.selectedImgId = null; this.selectedSiteIds = []; }
+                const realImgs = this.images.filter(im => !im.isEmpty); // 目前場上有圖的（牆與空格不算）
+                const realIds = new Set(realImgs.map(im => im.id));
+                const pool = [...realImgs, ...this.tplReserve.filter(r => !realIds.has(r.id))];
+                const slotImgs = pool.slice(0, totalCount);
+                this.tplReserve = pool.slice(totalCount); // 放不下的先暫存，數量調高時救回
+                if (!isUpdateMode) slotImgs.forEach(im => { im.x = 0; im.y = 0; im.scale = 1; im.rotation = 0; });
+                this.images = []; this.sites = [];
+                if (!isUpdateMode) { this.selectedImgId = null; this.selectedSiteIds = []; }
                 let uniqueCounter = 0; const getUniqueId = () => Date.now() + (uniqueCounter++) + Math.random(); let firstImageId = null;
-                const addKaleidoBone = (name, angle, rStart, rEnd, widthMod = 1.0, angleOffset = 0, imageIndex = -1) => {
-                    let id; if (isUpdateMode) { if (imageIndex >= 0 && imageIndex < this.images.length) id = this.images[imageIndex].id; else { id = getUniqueId(); this.images.push({id, obj:null, srcData:null, name, isEmpty:false, size:0, lastModified:Date.now(), x:0, y:0, scale:1, rotation:0}); } } 
-                    else { id = getUniqueId(); if (!firstImageId) firstImageId = id; const existing = imgQueue.shift(); if (existing) { existing.id = id; this.images.push(existing); } else { this.images.push({id, obj:null, srcData:null, name, isEmpty:false, size:0, lastModified:Date.now(), x:0, y:0, scale:1, rotation:0}); } }
-                    const depth = rEnd - rStart; const boneLen = depth * Math.min(0.95, 0.3 + 0.1 * this.tplStrength); const centerR = rStart + depth / 2; const boneStart = centerR - boneLen / 2; const boneEnd = centerR + boneLen / 2; const nodes = 5; 
-                    for(let k=0; k<nodes; k++) { const t = k / (nodes - 1); const currR = boneStart + (boneEnd - boneStart) * t; const baseW = 15 * fatness * widthMod; const currentWidth = baseW * (0.7 + t * 0.6); const sidePoints = Math.max(1, Math.ceil(fatness * widthMod)); for(let s=0; s<sidePoints; s++) { const spread = sidePoints === 1 ? 0 : (s / (sidePoints-1) - 0.5); const wAngle = (currentWidth * spread) / currR; const finalAngle = angle + wAngle + angleOffset; const jx = (Math.random()-0.5) * jitter; const jy = (Math.random()-0.5) * jitter; this.sites.push({ id: getUniqueId(), imgId: id, x: cx + Math.cos(finalAngle) * currR + jx, y: cy + Math.sin(finalAngle) * currR + jy }); } }
+                const rnd = this.makeRng(this.tplSeed); // 固定種子：同樣的參數 = 同樣的排版
+                const nextImg = () => { // 取下一張要放進格子的圖；沒有圖就放空格
+                    const im = slotImgs.shift();
+                    if (im) { this.images.push(im); if (!firstImageId) firstImageId = im.id; return im.id; }
+                    const id = getUniqueId(); if (!firstImageId) firstImageId = id;
+                    this.images.push({ id, obj: null, srcData: null, name: 'Empty Cell', isEmpty: true, size: 0, lastModified: Date.now(), x:0, y:0, scale:1, rotation:0 });
+                    return id;
                 };
-                const addWallRing = (r, density = 1.0) => { if (density <= 0) return; const circum = 2 * Math.PI * r; const steps = Math.ceil((circum / 10) * density); const actualSteps = Math.max(Math.floor(density * 3), steps); const ghostId = getUniqueId(); this.images.push({ id: ghostId, name: 'RingWall', isEmpty: true, size: 0, lastModified: Date.now(), x:0, y:0, scale:1, rotation:0 }); for(let i=0; i<actualSteps; i++) { const a = (i/actualSteps) * Math.PI * 2; const thicknessScatter = Math.min(5, density * 1.5); const rOffset = (Math.random() - 0.5) * thicknessScatter; const jx = (Math.random()-0.5) * jitter; const jy = (Math.random()-0.5) * jitter; this.sites.push({ id: getUniqueId(), imgId: ghostId, x: cx + Math.cos(a) * (r + rOffset) + jx, y: cy + Math.sin(a) * (r + rOffset) + jy }); } };
-                const addSpokeWall = (angle, rMin, rMax, density = 1.0) => { if (density <= 0) return; const len = rMax - rMin; const steps = Math.ceil((len / 100) * density); const actualSteps = Math.max(Math.floor(density * 2), steps); const ghostId = getUniqueId(); this.images.push({ id: ghostId, name: 'SpokeWall', isEmpty: true, size: 0, lastModified: Date.now(), x:0, y:0, scale:1, rotation:0 }); for(let i=0; i<=actualSteps; i++) { const r = rMin + len * (i/actualSteps); const thicknessScatter = Math.min(5, density * 1.5); const spread = (Math.random() - 0.5) * thicknessScatter; const jx = (Math.random()-0.5) * jitter + spread; const jy = (Math.random()-0.5) * jitter + spread; this.sites.push({ id: getUniqueId(), imgId: ghostId, x: cx + Math.cos(angle)*r + jx, y: cy + Math.sin(angle)*r + jy }); } };
+                const addKaleidoBone = (name, angle, rStart, rEnd, widthMod = 1.0, angleOffset = 0, imageIndex = -1) => {
+                    const id = nextImg();
+                    const depth = rEnd - rStart; const boneLen = depth * Math.min(0.95, 0.3 + 0.1 * this.tplStrength); const centerR = rStart + depth / 2; const boneStart = centerR - boneLen / 2; const boneEnd = centerR + boneLen / 2; const nodes = 5; 
+                    for(let k=0; k<nodes; k++) { const t = k / (nodes - 1); const currR = boneStart + (boneEnd - boneStart) * t; const baseW = 15 * fatness * widthMod; const currentWidth = baseW * (0.7 + t * 0.6); const sidePoints = Math.max(1, Math.ceil(fatness * widthMod)); for(let s=0; s<sidePoints; s++) { const spread = sidePoints === 1 ? 0 : (s / (sidePoints-1) - 0.5); const wAngle = (currentWidth * spread) / currR; const finalAngle = angle + wAngle + angleOffset; const jx = (rnd()-0.5) * jitter; const jy = (rnd()-0.5) * jitter; this.sites.push({ id: getUniqueId(), imgId: id, x: cx + Math.cos(finalAngle) * currR + jx, y: cy + Math.sin(finalAngle) * currR + jy }); } }
+                };
+                const addWallRing = (r, density = 1.0) => { if (density <= 0) return; const circum = 2 * Math.PI * r; const steps = Math.ceil((circum / 10) * density); const actualSteps = Math.max(Math.floor(density * 3), steps); const ghostId = getUniqueId(); this.images.push({ id: ghostId, name: 'RingWall', isEmpty: true, size: 0, lastModified: Date.now(), x:0, y:0, scale:1, rotation:0 }); for(let i=0; i<actualSteps; i++) { const a = (i/actualSteps) * Math.PI * 2; const thicknessScatter = Math.min(5, density * 1.5); const rOffset = (rnd() - 0.5) * thicknessScatter; const jx = (rnd()-0.5) * jitter; const jy = (rnd()-0.5) * jitter; this.sites.push({ id: getUniqueId(), imgId: ghostId, x: cx + Math.cos(a) * (r + rOffset) + jx, y: cy + Math.sin(a) * (r + rOffset) + jy }); } };
+                const addSpokeWall = (angle, rMin, rMax, density = 1.0) => { if (density <= 0) return; const len = rMax - rMin; const steps = Math.ceil((len / 100) * density); const actualSteps = Math.max(Math.floor(density * 2), steps); const ghostId = getUniqueId(); this.images.push({ id: ghostId, name: 'SpokeWall', isEmpty: true, size: 0, lastModified: Date.now(), x:0, y:0, scale:1, rotation:0 }); for(let i=0; i<=actualSteps; i++) { const r = rMin + len * (i/actualSteps); const thicknessScatter = Math.min(5, density * 1.5); const spread = (rnd() - 0.5) * thicknessScatter; const jx = (rnd()-0.5) * jitter + spread; const jy = (rnd()-0.5) * jitter + spread; this.sites.push({ id: getUniqueId(), imgId: ghostId, x: cx + Math.cos(angle)*r + jx, y: cy + Math.sin(angle)*r + jy }); } };
                 
                 let globalImgIndex = 0; 
-                if (type === 'flower') {
-                    const rInner = Math.max(10, 10 + (this.tplPadding * 0.15)); const rOuter = 150 + (this.tplPadding * 3.5); const rImage = rInner + 40 + (this.tplPadding * 0.2); const wallDensity = this.tplSpacing <= 1 ? 0 : (this.tplSpacing - 1) * 0.08; const spreadRadius = (this.tplStrength - 1) * 5; const pointCount = (this.tplStrength <= 1) ? 1 : Math.max(3, Math.ceil(this.tplStrength * 1)); 
+                if (type === 'flower' && calcLayers === 1) { // 1 層 = 披薩（一圈圖片 + 分隔牆）
+                    const rInner = Math.max(10, 10 + (this.tplPadding * 0.15)); const rOuter = 150 + (this.tplPadding * 3.5); const rImage = rInner + 40 + (this.tplPadding * 0.2); const wallDensity = 0.08; const spreadRadius = (this.tplStrength - 1) * 5; const pointCount = (this.tplStrength <= 1) ? 1 : Math.max(3, Math.ceil(this.tplStrength * 1)); 
                     for(let i=0; i<totalCount; i++) {
                         const angle = (i / totalCount) * Math.PI * 2; let imgId;
-                        if (isUpdateMode && this.images[globalImgIndex]) { imgId = this.images[globalImgIndex].id; } else { imgId = getUniqueId(); if (!firstImageId) firstImageId = imgId; if (!isUpdateMode) { const existing = imgQueue.shift(); if (existing) { existing.id = imgId; this.images.push(existing); } else { this.images.push({id:imgId, obj:null, srcData:null, name:`Simp-${i}`, isEmpty:false, size:0, lastModified:Date.now(), x:0, y:0, scale:1, rotation:0}); } } }
+                        imgId = nextImg();
                         const centerX = cx + Math.cos(angle) * rImage; const centerY = cy + Math.sin(angle) * rImage;
-                        for(let k=0; k<pointCount; k++) { let px, py; if (k === 0) { px = centerX; py = centerY; } else { const subAngle = ((k - 1) / (pointCount - 1)) * Math.PI * 2; px = centerX + Math.cos(subAngle) * spreadRadius; py = centerY + Math.sin(subAngle) * spreadRadius; } const jx = (Math.random()-0.5) * jitter; const jy = (Math.random()-0.5) * jitter; this.sites.push({ id: getUniqueId(), imgId: imgId, x: px + jx, y: py + jy }); } globalImgIndex++; const midA = angle + (Math.PI / totalCount) / 2; addSpokeWall(midA, rInner, rOuter, wallDensity);
+                        for(let k=0; k<pointCount; k++) { let px, py; if (k === 0) { px = centerX; py = centerY; } else { const subAngle = ((k - 1) / (pointCount - 1)) * Math.PI * 2; px = centerX + Math.cos(subAngle) * spreadRadius; py = centerY + Math.sin(subAngle) * spreadRadius; } const jx = (rnd()-0.5) * jitter; const jy = (rnd()-0.5) * jitter; this.sites.push({ id: getUniqueId(), imgId: imgId, x: px + jx, y: py + jy }); } globalImgIndex++; const midA = angle + (Math.PI / totalCount) / 2; addSpokeWall(midA, rInner, rOuter, wallDensity);
                     }
                     addWallRing(rOuter, wallDensity); addWallRing(rInner, wallDensity);
                 } else if (type === 'radial') {
@@ -3518,22 +4809,11 @@
                         for (let c = 0; c < colsInRow; c++) {
                             const x = colWidth * (c + 0.5);
 
-                            let id;
-                            if (isUpdateMode && this.images[globalImgIndex]) {
-                                id = this.images[globalImgIndex].id;
-                            } else {
-                                id = getUniqueId();
-                                if (!firstImageId) firstImageId = id;
-                                if (!isUpdateMode) {
-                                    const existing = imgQueue.shift();
-                                    if (existing) { existing.id = id; this.images.push(existing); }
-                                    else { this.images.push({id, obj:null, srcData:null, name:`Fill-${currentImgIdx+1}`, isEmpty:false, size:0, lastModified:Date.now(), x:0, y:0, scale:1, rotation:0}); }
-                                }
-                            }
+                            const id = nextImg();
 
                             // 透過微小的抖動(Jitter)讓分割線產生自然的動態感
-                            const jx = (Math.random() - 0.5) * this.tplJitter * (colWidth / 20);
-                            const jy = (Math.random() - 0.5) * this.tplJitter * (rowHeight / 20);
+                            const jx = (rnd() - 0.5) * this.tplJitter * (colWidth / 20);
+                            const jy = (rnd() - 0.5) * this.tplJitter * (rowHeight / 20);
                             
                             this.sites.push({ id: getUniqueId(), imgId: id, x: x + jx, y: y + jy });
                             this.sites.push({ id: getUniqueId(), imgId: id, x: x - jx, y: y - jy });
@@ -3542,6 +4822,27 @@
                             currentImgIdx++;
                         }
                     }
+                } else if (type === 'tunnel') {
+                    // 對數隧道：同心環，每一圈半徑以固定倍率放大 → 格子由中心往外等比變大；每圈可轉一個偏移量，形成螺旋感
+                    const N = totalCount, ratioWH = Math.max(0.5, Math.min(2, Math.pow(w / h, 0.85)));
+                    const R = Math.max(1, Math.round(Math.sqrt(N / 1.6)));
+                    const n = Math.max(Math.min(3, N), Math.ceil(N / R));
+                    const outerR = Math.min(w, h) * 0.5 * (this.tplPadding / 200) * 0.9;
+                    const shrink = 2 + this.tplStrength * 0.5;               // 最外圈 / 最內圈 的半徑倍率（約 2.5～7 倍）
+                    const twist = this.tplSpacing * 0.25;                    // 每圈轉幾格
+                    const pts = [];
+                    if (N === 1) pts.push({ x: cx, y: cy, k: 0 });
+                    else for (let k = 0; k < R; k++) {
+                        const r = R === 1 ? outerR * 0.55 : outerR * Math.pow(shrink, -(R - 1 - k) / (R - 1));
+                        for (let j = 0; j < n; j++) {
+                            const a = (j + twist * k) * 2 * Math.PI / n - Math.PI / 2;
+                            const cell = r * 2 * Math.PI / n, jj = this.tplJitter * cell / 20;
+                            pts.push({ x: cx + Math.cos(a) * r * ratioWH + (rnd() - 0.5) * jj, y: cy + Math.sin(a) * r + (rnd() - 0.5) * jj, k });
+                        }
+                    }
+                    const extra = pts.length - N;                            // 數量湊不整時，從最外圈平均拿掉幾格
+                    if (extra > 0) { const outer = pts.filter(q => q.k === R - 1); for (let e = 0; e < extra; e++) outer[Math.floor(e * outer.length / extra)].del = true; }
+                    pts.filter(q => !q.del).forEach(q => { const id = nextImg(); this.sites.push({ id: getUniqueId(), imgId: id, x: q.x, y: q.y }); globalImgIndex++; });
                 } else if (type === 'circle') {
                     // --- 全參數連動：動態螺旋引力場 ---
                     const totalItems = totalCount;
@@ -3559,18 +4860,7 @@
                         const r = t * maxRadius;
 
                         // 2. 處理圖片實體
-                        let id;
-                        if (isUpdateMode && this.images[globalImgIndex]) {
-                            id = this.images[globalImgIndex].id;
-                        } else {
-                            id = getUniqueId();
-                            if (!firstImageId) firstImageId = id;
-                            if (!isUpdateMode) {
-                                const existing = imgQueue.shift();
-                                if (existing) { existing.id = id; this.images.push(existing); }
-                                else { this.images.push({id, obj:null, srcData:null, name:`Spiral-${i}`, isEmpty:false, size:0, lastModified:Date.now(), x:0, y:0, scale:1, rotation:0}); }
-                            }
-                        }
+                        const id = nextImg();
 
                         // 3. 多重節點生成 (Strength 的作用)
                         // 我們在計算出的螺旋中心點周圍，根據 Strength 數量散佈點
@@ -3579,8 +4869,8 @@
                             const subAngle = (s / strength) * Math.PI * 2;
                             const subDist = strength > 1 ? (strength * 5) : 0;
                             
-                            const jx = (Math.random() - 0.5) * jitter;
-                            const jy = (Math.random() - 0.5) * jitter;
+                            const jx = (rnd() - 0.5) * jitter;
+                            const jy = (rnd() - 0.5) * jitter;
 
                             const finalX = this.tplCenterX + Math.cos(angle) * r + Math.cos(subAngle) * subDist + jx;
                             const finalY = this.tplCenterY + Math.sin(angle) * r + Math.sin(subAngle) * subDist + jy;
@@ -3594,14 +4884,14 @@
                         }
                         globalImgIndex++;
                     }
-                } else if (type === 'honeycomb') {
+                } else if (type === 'flower') { // 2 層以上 = 花（多層交錯）
                     let remaining = totalCount; const totalDepth = maxR - baseInnerR; const layerDepth = totalDepth / calcLayers; for(let L=0; L<calcLayers; L++) { if (remaining <= 0) break; const rS = baseInnerR + layerDepth * L; const rE = baseInnerR + layerDepth * (L + 1); let countInLayer = (L === calcLayers-1) ? remaining : Math.min(remaining, Math.max(3, Math.ceil(remaining / (calcLayers-L)))); const stagger = (L % 2) * (Math.PI / countInLayer); for(let i=0; i<countInLayer; i++) { const angle = (i / countInLayer) * Math.PI * 2 + stagger; addKaleidoBone(`Hex${L}-${i}`, angle, rS, rE, 1.2, 0, globalImgIndex++); } if (L < calcLayers-1) addWallRing(rE); remaining -= countInLayer; } addWallRing(baseInnerR - 10);
                 } else if (type === 'masonry') {
                     const goldenAngle = Math.PI * (3 - Math.sqrt(5)); const totalDepth = maxR - baseInnerR; const itemDepth = totalDepth / Math.sqrt(totalCount) * 1.5; for(let i=0; i<totalCount; i++) { const t = i / (totalCount - 1 || 1); const rCenter = baseInnerR + t * (maxR - baseInnerR); const rS = Math.max(baseInnerR, rCenter - itemDepth/2); const rE = Math.min(maxR, rCenter + itemDepth/2); const angle = i * goldenAngle; addKaleidoBone(`Spiral-${i}`, angle, rS, rE, 1.0, 0, globalImgIndex++); } addWallRing(baseInnerR - 10);
                 }
                 addWallRing(Math.max(w,h) * 0.85);
                 if (firstImageId && !isUpdateMode) this.selectedImgId = firstImageId;
-                this.render(); this.saveState();
+                this.render(); if (!noSave) this.saveState();
             },
 
             normalizeZIndices() {
@@ -3801,7 +5091,7 @@
                     if (!img.isEmpty) {
                         let cx=0, cy=0; idxs.forEach(i => { cx+=this.sites[i].x; cy+=this.sites[i].y; }); cx /= idxs.length; cy /= idxs.length;
                         ctx.translate(cx + img.x, cy + img.y); ctx.rotate(img.rotation * Math.PI/180); ctx.scale(img.scale * (img.scaleX||1), img.scale);
-                        if(img.obj) ctx.drawImage(img.obj, -img.obj.width/2, -img.obj.height/2);
+                        if(img.obj) ctx.drawImage(this.getDrawable(img), -img.obj.width/2, -img.obj.height/2, img.obj.width, img.obj.height);
                         else { ctx.fillStyle = '#222'; ctx.fillRect(-100, -50, 200, 100); }
                     } else {
                          if (this.mode !== 'export' && (this.showBorders || img.id === this.selectedImgId)) {
