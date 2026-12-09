@@ -6,6 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Voronoi Plane</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%230f0f0f%22/%3E%3Crect%20x=%221.5%22%20y=%221.5%22%20width=%2261%22%20height=%2261%22%20rx=%2212.5%22%20fill=%22none%22%20stroke=%22%23333%22%20stroke-width=%221.5%22/%3E%3Cg%20stroke-width=%222.5%22%20stroke-linejoin=%22round%22%3E%3Cpolygon%20points=%229%2C9%2029%2C9%2025%2C27%209%2C33%22%20fill=%22%23FFD700%22%20stroke=%22%23FFD700%22/%3E%3Cpolygon%20points=%2234%2C9%2055%2C9%2055%2C29%2038%2C27%22%20fill=%22%232a2a2a%22%20stroke=%22%23FFD700%22/%3E%3Cpolygon%20points=%229%2C37%2027%2C31%2031%2C55%209%2C55%22%20fill=%22%23333%22%20stroke=%22%23FFD700%22/%3E%3Cpolygon%20points=%2235%2C32%2055%2C33%2055%2C55%2035%2C55%22%20fill=%22%231a1a1a%22%20stroke=%22%23FFD700%22/%3E%3C/g%3E%3Ccircle%20cx=%2219%22%20cy=%2221%22%20r=%222.6%22%20fill=%22%230f0f0f%22/%3E%3Cg%20fill=%22%23FFD700%22%3E%3Ccircle%20cx=%2245%22%20cy=%2218%22%20r=%222.2%22/%3E%3Ccircle%20cx=%2219%22%20cy=%2246%22%20r=%222.2%22/%3E%3Ccircle%20cx=%2245%22%20cy=%2244%22%20r=%222.2%22/%3E%3C/g%3E%3C/svg%3E">
     <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/d3-delaunay@6"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&family=Bangers&family=Pacifico&family=Lobster&family=Montserrat:wght@400;700;900&family=Caveat&family=Russo+One&display=swap" rel="stylesheet">
@@ -329,6 +330,8 @@
         }
 
         /* 旋轉手柄 */
+        .bg-import-badge { position: fixed; left: 14px; bottom: 14px; z-index: 9000; background: rgba(30,36,51,.92); color: #fff; padding: 8px 14px; border-radius: 10px; font-size: 13px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 2px; }
+        .bg-import-badge .bgi-sub { font-size: 11px; opacity: .7; }
         .rotate-handle {
             position: absolute;
             border-radius: 50%;
@@ -725,7 +728,7 @@
                     <div class="fr-sub">{{ L('本次讀取過的所有圖片都在這裡，可自由顯示或暫時移除；讀取其他專案時也會保留。','Everything loaded this session is kept here, also across projects.') }}</div>
                 </div>
                 <div class="arr-hint">{{ folderPrivacyText() }}</div>
-                <div v-if="folderBusy" class="fr-sub" style="margin-bottom:10px;">{{ lang==='zh' ? '讀取資料夾中…' : 'Reading folder…' }}</div>
+                <div v-if="folderBusy" class="fr-sub" style="margin-bottom:10px;">{{ folderStatus || (lang==='zh' ? '讀取資料夾中…' : 'Reading folder…') }}</div>
                 <div class="modal-btn-row"><button class="secondary" @click="closeRelinkMenu">{{ ui.cancel }}</button></div>
             </template>
             <template v-else>
@@ -751,6 +754,12 @@
         </div>
     </div>
 
+
+    <!-- 圖片庫背景建立中的小提示（不擋操作） -->
+    <div v-if="libImporting && !showLibrary" class="bg-import-badge" @click="showLibrary = true">
+        ⏳ {{ L('圖片庫建立中','Building library') }} {{ libImportDone }} / {{ libImportTotal }}
+        <span class="bgi-sub">{{ L('可以繼續編輯，點此開啟圖片庫','You can keep editing · click to open') }}</span>
+    </div>
 
     <!-- A4. 圖片庫抽屜（本次開啟期間保留；資料夾位置記在瀏覽器裡） -->
     <div v-if="showLibrary" class="lib-panel" @mousedown.stop @touchstart.stop @touchmove.stop @wheel.stop>
@@ -1878,7 +1887,7 @@
 
             showConfirm: false, confirmTitle: '', confirmMsg: '', pendingAction: null, isAlert: false,
             showArrange: false, arrangeMode: 'random', arrangeDir: 'lr', arrangeFixed: false,
-            showFolderRelink: false, folderStage: 'menu', folderRows: [], folderRootName: '', folderFound: 0, folderBusy: false,
+            showFolderRelink: false, folderStage: 'menu', folderRows: [], folderRootName: '', folderFound: 0, folderBusy: false, folderStatus: '',
             arrangeModes: [ { k: 'random', zh: '🎲 隨機', en: '🎲 Random' }, { k: 'hue', zh: '🌈 色相', en: '🌈 Hue' }, { k: 'brightness', zh: '🌗 明暗', en: '🌗 Brightness' } ],
             arrangeDirs: [
                 { k: 'lr', zh: '→ 左到右', en: '→ L to R' }, { k: 'rl', zh: '← 右到左', en: '← R to L' }, { k: 'out', zh: '◎ 中心向外', en: '◎ Outward' },
@@ -2603,8 +2612,13 @@
                 try { await this.libScanImport(dir); }
                 catch (err) { this.libMsg = this.L('無法讀取資料夾：', 'Cannot read folder: ') + ((err && err.message) || err); }
             },
+            libBgImport(entries) { // 補檔完成後才在背景建立圖片庫，不擋住介面
+                if (!entries || !entries.length) return;
+                this.libImportEntries(entries).catch(err => console.warn('圖片庫背景匯入失敗：', err));
+            },
             async relinkFromDir(dir) {
-                this.folderBusy = true;
+                this.folderBusy = true; this.folderStatus = this.L('讀取資料夾中…', 'Reading folder…');
+                await new Promise(r => setTimeout(r, 0));
                 try { const entries = []; await this.scanDir(dir, dir.name, entries, 0); await this.buildFolderRows(entries, dir.name); }
                 catch (err) {
                     console.warn('資料夾讀取失敗：', err); this.closeRelinkMenu();
@@ -4190,7 +4204,7 @@
             handleWheel(e) { e.preventDefault(); const zoomSpeed = 0.05; const newZoom = this.viewZoom - (e.deltaY > 0 ? zoomSpeed : -zoomSpeed); this.viewZoom = Math.max(0.1, Math.min(5, newZoom)); },
             // ===== 批次補檔：手動選檔 / 從資料夾（含子資料夾）尋找 =====
             openRelinkMenu() { this.folderStage = 'menu'; this.folderRows = []; this.folderBusy = false; this.showFolderRelink = true; },
-            closeRelinkMenu() { this.showFolderRelink = false; this.folderRows = []; this._folderCands = null; }, // 同時丟掉資料夾控制代碼
+            closeRelinkMenu() { this.showFolderRelink = false; this.folderRows = []; this._folderCands = null; this.folderStatus = ''; }, // 同時丟掉資料夾控制代碼
             pickRelinkFiles() { this.closeRelinkMenu(); this.$refs.relinkInput.click(); },
             folderPrivacyText() {
                 return this.lang === 'zh'
@@ -4218,7 +4232,7 @@
                 if (depth > 8 || out.length > 20000) return;
                 for await (const [name, h] of dir.entries()) {
                     if (h.kind === 'directory') { if (!name.startsWith('.') && name !== 'node_modules') await this.scanDir(h, path + '/' + name, out, depth + 1); }
-                    else if (/\.(png|jpe?g|webp|gif|bmp|avif|tiff?|svg)$/i.test(name)) out.push({ name, path: path + '/' + name, getFile: () => h.getFile() });
+                    else if (/\.(png|jpe?g|webp|gif|bmp|avif|tiff?|svg)$/i.test(name)) { out.push({ name, path: path + '/' + name, getFile: () => h.getFile() }); if (out.length % 50 === 0) { this.folderStatus = this.L(`讀取資料夾中… 已找到 ${out.length} 張圖片`, `Reading folder… ${out.length} images found`); await new Promise(r => setTimeout(r, 0)); } }
                 }
             },
             async onFolderInput(e) {
@@ -4232,45 +4246,75 @@
             },
             async buildFolderRows(entries, rootName) {
                 const zh = this.lang === 'zh';
-                this.libImportEntries(entries); // 這次讀到的所有圖片都先放進圖片庫（背景進行）
+                this.folderStatus = this.L('圖片資料比對中…', 'Matching image data…'); this._folderEntries = entries; // 先只比對遺失的圖；圖片庫等補檔完再於背景建立
+                await new Promise(r => setTimeout(r, 0));
                 const key = n => n.toLowerCase(), base = n => key(n).replace(/\.[^.]+$/, '');
                 const byName = new Map(), byBase = new Map();
                 const push = (m, k, e) => { if (!m.has(k)) m.set(k, []); m.get(k).push(e); };
                 entries.forEach(e => { push(byName, key(e.name), e); push(byBase, base(e.name), e); });
                 const items = [
-                    ...this.images.filter(i => !i.obj && !i.isEmpty).map(i => ({ kind: 'img', id: i.id, name: i.name || '', size: i.size })),
+                    ...this.images.filter(i => !i.obj && !i.isEmpty).map(i => ({ kind: 'img', id: i.id, name: i.name || '', size: i.size, lastModified: i.lastModified })),
                     ...this.stickers.filter(st => !st.obj).map(st => ({ kind: 'stk', id: st.id, name: st.name || '' }))
                 ];
                 if (!items.length) { // 沒有遺失的圖：只是把資料夾加入圖片庫
-                    this.closeRelinkMenu(); this.showLibrary = true;
+                    this.closeRelinkMenu(); this.showLibrary = true; this.libBgImport(entries);
                     this.libMsg = zh ? `「${rootName}」找到 ${entries.length} 張圖片，已加入圖片庫（目前沒有遺失的圖需要補檔）` : `"${rootName}": ${entries.length} images added to the library (nothing missing to relink)`;
                     return;
                 }
                 this._folderCands = [];
                 const rows = [];
+                // 每個候選檔的「可信度」：2=大小+修改時間都相同、1=大小相同、0=只有檔名相同
+                const fileCache = new Map();
+                const fileOf = async e => { if (!fileCache.has(e)) { let f = null; try { f = await e.getFile(); } catch (err) {} fileCache.set(e, f); } return fileCache.get(e); };
+                const cands = [], strengths = [];
                 for (const it of items) {
-                    const c = [...(byName.get(key(it.name)) || byBase.get(key(it.name)) || [])];
-                    const matched = new Set();
-                    if (it.size) for (const e of c) { try { const f = await e.getFile(); if (f.size === it.size) matched.add(e); } catch (err) {} }
-                    if (matched.size) c.sort((a, b) => (matched.has(b) ? 1 : 0) - (matched.has(a) ? 1 : 0));
+                    // 先找完整檔名；找不到才用「不含副檔名」的檔名（修正：舊版用含副檔名的字串去查，永遠查不到）
+                    const c = [...(byName.get(key(it.name)) || byBase.get(base(it.name)) || [])];
+                    const st = new Map();
+                    for (const e of c) {
+                        let lv = 0;
+                        if (it.size) { const f = await fileOf(e); if (f && f.size === it.size) lv = (it.lastModified && f.lastModified === it.lastModified) ? 2 : 1; }
+                        st.set(e, lv);
+                    }
+                    c.sort((a, b) => st.get(b) - st.get(a));
+                    cands.push(c); strengths.push(st);
+                }
+                // 全域指派：同一個檔案最多只預設給一個格子，避免「同一張圖貼滿所有缺格」
+                const choice = items.map(() => -1), used = new Set();
+                for (const lv of [2, 1, 0]) {
+                    for (let i = 0; i < items.length; i++) {
+                        if (choice[i] >= 0) continue;
+                        const idx = cands[i].findIndex(e => strengths[i].get(e) === lv && !used.has(e));
+                        if (idx >= 0) { choice[i] = idx; used.add(cands[i][idx]); }
+                    }
+                }
+                items.forEach((it, i) => {
+                    const c = cands[i], st = strengths[i];
                     this._folderCands.push(c);
+                    const strong = c.some(e => st.get(e) > 0);
+                    let note = '';
+                    if (c.length && choice[i] < 0) note = zh ? '同名檔案都已指派給其他格子，請手動選擇或略過' : 'All same-name files are already used by other items; choose manually or skip';
+                    else if (c.length > 1) note = strong
+                        ? (zh ? `有 ${c.length} 個同名檔案，已依檔案大小／修改時間自動選擇` : `${c.length} files share this name; picked by size / date`)
+                        : (zh ? `有 ${c.length} 個同名檔案，請確認要用哪一個` : `${c.length} files share this name; please check the path`);
                     rows.push({
                         kind: it.kind, id: it.id, name: it.name,
-                        labels: c.map(e => e.path + (matched.has(e) ? (zh ? '　✓ 大小相符' : '  ✓ same size') : '')),
-                        choice: c.length ? 0 : -1,
-                        note: c.length > 1 ? (matched.size
-                            ? (zh ? `有 ${c.length} 個同名檔案，已依檔案大小自動選擇` : `${c.length} files share this name; picked by file size`)
-                            : (zh ? `有 ${c.length} 個同名檔案，請確認要用哪一個` : `${c.length} files share this name; please check the path`)) : ''
+                        labels: c.map(e => e.path + (st.get(e) === 2 ? (zh ? '　✓ 大小與日期相符' : '  ✓ size+date match') : st.get(e) === 1 ? (zh ? '　✓ 大小相符' : '  ✓ same size') : '')),
+                        choice: choice[i], note, ambiguous: !!(c.length && (choice[i] < 0 || (c.length > 1 && !strong)))
                     });
-                }
-                this.folderRows = rows; this.folderRootName = rootName; this.folderFound = entries.length; this.folderStage = 'result';
+                });
+                this.folderRows = rows; this.folderRootName = rootName; this.folderFound = entries.length;
+                if (rows.some(r => r.ambiguous)) { this.folderStatus = ''; this.folderStage = 'result'; } // 有同名檔案無法確定才請使用者確認
+                else { await this.applyFolderRelink(); }                                                  // 其餘直接補檔，不用再點一次
             },
             async applyFolderRelink() {
                 this.folderBusy = true;
+                const bgEntries = this._folderEntries; this._folderEntries = null;
                 let ok = 0, fail = 0, skip = 0;
                 const rows = this.folderRows, cands = this._folderCands || [];
                 for (let i = 0; i < rows.length; i++) {
                     const row = rows[i];
+                    this.folderStatus = this.L(`補檔中… ${i + 1} / ${rows.length}`, `Relinking… ${i + 1} / ${rows.length}`);
                     if (row.choice < 0 || !cands[i] || !cands[i][row.choice]) { skip++; continue; }
                     try {
                         const file = await cands[i][row.choice].getFile();
@@ -4287,6 +4331,7 @@
                 }
                 this.folderBusy = false;
                 this.closeRelinkMenu();
+                this.libBgImport(bgEntries);
                 this.render();
                 if (ok > 0) this.saveState();
                 const zh = this.lang === 'zh';
